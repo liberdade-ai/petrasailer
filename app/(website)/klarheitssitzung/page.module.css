@@ -392,20 +392,6 @@
   .btn:hover { transform: none; }
 }
 
-/* Nach-oben-Knopf (kommt aus dem Layout) auf dieser Seite in der neuen Palette */
-:global(body):has(.page) :global(button[aria-label="Nach oben"]) {
-  border: 1.5px solid rgb(243 240 233 / 0.45);
-  background: var(--ink, #2A1F27);
-  box-shadow: 0 8px 24px rgb(42 31 39 / 0.25);
-  color: #E3EA7C;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-:global(body):has(.page) :global(button[aria-label="Nach oben"]:hover) {
-  border-color: #BFCDD5;
-  background: #BFCDD5;
-  color: #2A1F27;
-}
-:global(body):has(.page) :global(button[aria-label="Nach oben"]:focus-visible) { outline-color: #E3EA7C; }
 
 /* Logo in der neuen Palette: Papierweiß und Limette auf Aubergine */
 .page .brand > span:first-child { color: var(--paper); }
@@ -497,8 +483,11 @@
 /* Abschluss-Button und Nach-oben-Knopf in Himmelblau statt Aubergine */
 .btnDark { background: var(--flash); color: var(--ink) !important; }
 .btnDark:hover { background: var(--paper); color: var(--ink) !important; }
-:global(body):has(.page) :global(button[aria-label="Nach oben"]) { border-color: rgb(42 31 39 / 0.15); background: var(--flash, #EBD7AE); color: var(--ink, #2A1F27); box-shadow: 0 8px 24px rgb(14 90 99 / 0.18); }
-:global(body):has(.page) :global(button[aria-label="Nach oben"]:hover) { border-color: var(--acid, #F3EB1F); background: var(--acid, #F3EB1F); }
+/* Nach-oben-Knopf (kommt aus dem Layout, liegt außerhalb von .page, daher feste Farben statt Variablen).
+   Sand mit dunklem Petrol, beim Darüberfahren Petrol wie der Menüknopf (3.12.2026). */
+:global(body):has(.page) :global(button[aria-label="Nach oben"]) { border: 1.5px solid rgb(18 75 82 / 0.15); background: #EBD7AE; color: #124B52; box-shadow: 0 8px 24px rgb(14 90 99 / 0.18); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+:global(body):has(.page) :global(button[aria-label="Nach oben"]:hover) { border-color: #0E5A63; background: #0E5A63; color: #FBF9F5; }
+:global(body):has(.page) :global(button[aria-label="Nach oben"]:focus-visible) { outline-color: #0E5A63; }
 
 /* Fuß in Himmelblau */
 .footer { background: var(--flash); color: var(--ink); }

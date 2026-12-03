@@ -9,12 +9,12 @@ Leitgedanke: warm, einladend, nicht laut. Die Seite ist oben und unten gleich he
 | Name | Hex | Einsatz |
 | --- | --- | --- |
 | Warmes Weiß | `#FBF9F5` | Grund aller Seiten, Preiskarten, Kontaktkarten, Schrift auf Pink und Petrol |
-| Sand | `#EBD7AE` | Kreis im Hero, Abschnitt mit den Preisen, Bereich mit dem Kalender, Knopf „Nach oben“ |
+| Sand | `#EBD7AE` | Kreis im Hero, Abschnitt mit den Preisen, Bereich mit dem Kalender, Knopf „Nach oben“ (beim Darüberfahren Petrol) |
 | Heller Sand | `#F6EEE2` | „Wir drehen die Blickrichtung um“ mit den vier Schritten und die Geschichte danach |
 | Gold | `#D8AE52` | Band „Deine Antwort ist längst da.“, Markierung bei Textlinks |
 | Pink für Buttons | `#BB3570` | Alle Buttons zum Handeln, mit Schrift in warmem Weiß |
 | Pink (Hutband) | `#C93B78` | Petras Farbe: „DEM EIGENEN FOLGEN“ im Logo, Unterschrift „Petra“ |
-| Petrol | `#0E5A63` | Fußzeile, Hover der pinken Buttons und des Menüknopfs |
+| Petrol | `#0E5A63` | Fußzeile, Hover der pinken Buttons, des Menüknopfs und des Knopfs „Nach oben“ |
 | Dunkles Petrol | `#124B52` | Überschriften, „Petra Sailer“ im Logo, Menülinks, Rahmen und Schrift des Menüknopfs „Sitzung buchen“, Mini-Überschriften, kursives Wort auf Sand |
 | Text | `#263B3F` | Fließtext |
 | Nebentext | `#4A5A5C` | Kleinere, leisere Texte |
