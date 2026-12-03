@@ -65,7 +65,9 @@ Alles liegt über dem üblichen Mindestwert von 4,5 : 1.
 
 ## Fotos
 
-- Startseite oben: `petra-sailer-hero.jpg` (dasselbe Foto wie bei „Ich bin Petra.“ auf der Seite Klarheitssitzung). Das frühere Foto `petra-sailer-start.jpg` hat eine Freundin als etwas überfordernd empfunden.
+- Startseite oben: `petra-sailer-balkon.jpg` (seit 3. Dezember 2026, Petra lachend vor der sonnigen Steinmauer, quadratisch zugeschnitten). Die Töne der Mauer passen zu Sand und Gold.
+- Bei „Ich bin Petra.“ auf der Seite Klarheitssitzung: `petra-sailer-hero.jpg`. So steht jedes Foto nur einmal auf der Website.
+- Das frühere Foto `petra-sailer-start.jpg` hat eine Freundin als etwas überfordernd empfunden.
 
 ## Logo
 
