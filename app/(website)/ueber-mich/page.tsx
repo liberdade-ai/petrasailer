@@ -56,7 +56,7 @@ export default function AboutPage() {
           <div className={k.heroContent}>
             <figure className={`${k.sideNote} ${styles.heroPhoto}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/petra-sailer-ueber-mich-wald.jpg" alt="Petra Sailer lächelt im roten Pullover vor grünen Bäumen" width="860" height="860" fetchPriority="high" />
+              <img src="/petra-sailer-ueber-mich-lachend.jpg" alt="Petra Sailer sitzt lächelnd vor einer sonnigen Steinmauer" width="860" height="860" fetchPriority="high" />
             </figure>
             <h1>Hey, ich bin<br /> <em>Petra.</em></h1>
             <div className={k.heroBottom}>
