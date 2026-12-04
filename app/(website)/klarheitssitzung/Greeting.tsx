@@ -1,7 +1,7 @@
 import styles from "./page.module.css";
 
 // Persönlicher Gruß mit rundem Foto, für Kontakt-, Kennenlern- und Danke-Seiten.
-export default function Greeting({ children, src = "/petra-sailer-gruss.jpg", large = false }: { children: React.ReactNode; src?: string; large?: boolean }) {
+export default function Greeting({ children, src = "/petra-sailer-gruss-lachend.jpg", large = false }: { children: React.ReactNode; src?: string; large?: boolean }) {
   return (
     <div className={`${styles.greeting} ${large ? styles.greetingLarge : ""}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

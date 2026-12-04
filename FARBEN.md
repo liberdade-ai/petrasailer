@@ -66,6 +66,7 @@ Alles liegt über dem üblichen Mindestwert von 4,5 : 1.
 ## Fotos
 
 - Startseite oben: `petra-sailer-balkon.jpg` (seit 3. Dezember 2026, Petra lachend vor der sonnigen Steinmauer, quadratisch zugeschnitten). Die Töne der Mauer passen zu Sand und Gold.
+- Runder Gruß unten auf allen Seiten (Startseite, Über mich, Kontakt, Kennenlernen, Danke-Seiten) und auf der Klarheitskarte: `petra-sailer-gruss-lachend.jpg` (seit 4. Dezember 2026), dasselbe Foto wie auf der Startseite oben, gleicher Ausschnitt, nur kleiner. Ersetzt das Foto mit Hut am Meer (`petra-sailer-gruss.jpg`). Petras ausdrückliche Ausnahme von „jedes Foto nur einmal“: Der Gruß ist ihr Absender und soll überall gleich sein.
 - Bei „Ich bin Petra.“ auf der Seite Klarheitssitzung: `petra-sailer-hero.jpg`. So steht jedes Foto nur einmal auf der Website.
 - Über mich oben: `petra-sailer-ueber-mich-lachend.jpg` (seit 3. Dezember 2026, Petra sitzend und lächelnd vor derselben Steinmauer, von Petra bearbeitet, Sättigung leicht zurückgenommen). Ersetzt das Foto im bordeauxroten Pullover vor grünen Bäumen (`petra-sailer-ueber-mich-wald.jpg`), dessen Farben nicht mehr zum Schema passten.
 - Das frühere Foto `petra-sailer-start.jpg` hat eine Freundin als etwas überfordernd empfunden.
