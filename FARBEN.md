@@ -90,4 +90,4 @@ Form unverändert. „Petra Sailer“ in Dunkles Petrol `#124B52`, „DEM EIGENE
 
 ## Vorschaubilder beim Teilen
 
-Seit 4. Dezember 2026 (`public/og-*.png`, 1200 × 630): warmes Weiß, Überschrift in Petrol mit kursivem Wort im helleren Petrol, kleine Zeile oben in Pink, Band unten in Sand mit Logo in Petrol und „DEM EIGENEN FOLGEN“ in Button-Pink, rechts `petra-sailer-balkon.jpg` im reinweißen Kreis. Alle fünf Bilder gleich, nur die Texte unterscheiden sich (Petras Wahl: einfarbig Sand statt Petrol-Band). Quelle: scratchpad og8/make.py.
+Seit 4. Dezember 2026 (`public/og-*-warm.png`, 1200 × 630): warmes Weiß, Überschrift in Petrol mit kursivem Wort im helleren Petrol, kleine Zeile oben in Pink, Band unten in Sand mit Logo in Petrol und „DEM EIGENEN FOLGEN“ in Button-Pink, rechts `petra-sailer-balkon.jpg` im reinweißen Kreis. Alle fünf Bilder gleich, nur die Texte unterscheiden sich (Petras Wahl: einfarbig Sand statt Petrol-Band). Quelle: scratchpad og8/make.py.

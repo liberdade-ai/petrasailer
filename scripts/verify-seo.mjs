@@ -12,10 +12,10 @@ const publicRoutes = [
 ];
 const noIndexRoutes = ["/danke-klarheitssitzung/", "/danke-fuenferpaket/", "/danke-kennenlerngespraech/", "/danke-kennenlerngespraech-wirklich-deins/"];
 const socialImages = {
-  "/": `${siteUrl}/og-startseite.png`,
-  "/klarheitssitzung/": `${siteUrl}/og-klarheitssitzung.png`,
-  "/kennenlerngespraech/wirklich-deins/": `${siteUrl}/og-wirklich-deins.png`,
-  "/ueber-mich/": `${siteUrl}/og-ueber-mich.png`,
+  "/": `${siteUrl}/og-startseite-warm.png`,
+  "/klarheitssitzung/": `${siteUrl}/og-klarheitssitzung-warm.png`,
+  "/kennenlerngespraech/wirklich-deins/": `${siteUrl}/og-wirklich-deins-warm.png`,
+  "/ueber-mich/": `${siteUrl}/og-ueber-mich-warm.png`,
 };
 const out = resolve("out");
 const failures = [];
@@ -78,7 +78,7 @@ for (const route of publicRoutes) {
   const html = readOutput(route);
   if (!html) continue;
   const canonical = `${siteUrl}${route}`;
-  const socialImage = socialImages[route] ?? `${siteUrl}/og-allgemein.png`;
+  const socialImage = socialImages[route] ?? `${siteUrl}/og-allgemein-warm.png`;
 
   if (count(html, /<title>/g) !== 1) fail(`${route}: erwartet genau einen Titel`);
   if (count(html, /<meta name="description"/g) !== 1) fail(`${route}: erwartet genau eine Beschreibung`);

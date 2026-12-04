@@ -20,7 +20,7 @@ export const metadata: Metadata = {
       "Eigene Antworten. Bewusste Wahl. Konkrete Schritte.",
     images: [
       {
-        url: "/og-allgemein.png",
+        url: "/og-allgemein-warm.png",
         width: 1200,
         height: 630,
         alt: "Petra Sailer lacht. Daneben steht: Dem Eigenen Folgen.",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Petra Sailer – Dem Eigenen Folgen",
     description: "Eigene Antworten. Bewusste Wahl. Konkrete Schritte.",
-    images: ["/og-allgemein.png"],
+    images: ["/og-allgemein-warm.png"],
   },
   robots: {
     index: true,

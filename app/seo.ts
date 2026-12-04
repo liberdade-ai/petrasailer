@@ -12,11 +12,11 @@ const GERMAN_SPEAKING_COUNTRIES = [
 export const PERSON_ID = `${SITE_URL}/#petra-sailer`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 // Vorschaubilder für WhatsApp & Co. (1200 × 630), mit Petra am 30.10.2026 abgestimmt
-export const SOCIAL_IMAGE = `${SITE_URL}/og-allgemein.png`;
-export const HOME_SOCIAL_IMAGE = `${SITE_URL}/og-startseite.png`;
-export const CLARITY_SOCIAL_IMAGE = `${SITE_URL}/og-klarheitssitzung.png`;
-export const REALLY_YOURS_SOCIAL_IMAGE = `${SITE_URL}/og-wirklich-deins.png`;
-export const ABOUT_SOCIAL_IMAGE = `${SITE_URL}/og-ueber-mich.png`;
+export const SOCIAL_IMAGE = `${SITE_URL}/og-allgemein-warm.png`;
+export const HOME_SOCIAL_IMAGE = `${SITE_URL}/og-startseite-warm.png`;
+export const CLARITY_SOCIAL_IMAGE = `${SITE_URL}/og-klarheitssitzung-warm.png`;
+export const REALLY_YOURS_SOCIAL_IMAGE = `${SITE_URL}/og-wirklich-deins-warm.png`;
+export const ABOUT_SOCIAL_IMAGE = `${SITE_URL}/og-ueber-mich-warm.png`;
 
 type PageMetadataOptions = {
   title: string;
