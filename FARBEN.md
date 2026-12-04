@@ -87,3 +87,7 @@ Form unverändert. „Petra Sailer“ in Dunkles Petrol `#124B52`, „DEM EIGENE
 - Oktober 2026: Papierweiß `#F3F0E9`, Himmelblau `#8FD1F2`, Hellblau `#DDF0FA`, Gelb `#EDE548`, Tiefblau `#1F4866`, Schrift Tiefblau-Grau `#253747`. Steht in der Git-Geschichte (bis Commit 54db6aa).
 - Davor: Fassung mit Aubergine-Flächen, ebenfalls in der Git-Geschichte.
 - Ausprobiert und verworfen am 25. November 2026: Nachtblau `#283153` aus dem LinkedIn-Banner, Espresso, Rosé oder Flieder nach dem Goldband, Preise auf dunkler Fläche (Seite wirkte oben hell und unten schwer).
+
+## Vorschaubilder beim Teilen
+
+Seit 4. Dezember 2026 (`public/og-*.png`, 1200 × 630): warmes Weiß, Überschrift in Petrol mit kursivem Wort im helleren Petrol, kleine Zeile oben in Pink, Band unten in Sand mit Logo in Petrol und „DEM EIGENEN FOLGEN“ in Button-Pink, rechts `petra-sailer-balkon.jpg` im reinweißen Kreis. Alle fünf Bilder gleich, nur die Texte unterscheiden sich (Petras Wahl: einfarbig Sand statt Petrol-Band). Quelle: scratchpad og8/make.py.
