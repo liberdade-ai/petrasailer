@@ -29,8 +29,13 @@
 @keyframes drift { from { transform: scale(1.16); } to { transform: scale(1); } }
 
 .offerActions { margin-top: 44px; }
-.longTerm { max-width: var(--measure); margin-top: clamp(64px, 7vw, 96px); }
-.longTerm p { margin: 12px 0 18px; }
+/* Sechs Monate 1:1: Text und Petras Foto zusammen auf einer Glasfläche */
+.longTerm { display: grid; grid-template-columns: 7fr 5fr; align-items: center; margin-top: clamp(64px, 7vw, 96px); padding: clamp(14px, 1.5vw, 20px); border-radius: var(--r-xl); background: var(--glass); box-shadow: var(--glass-edge), var(--lift); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+.longTerm > div { padding: clamp(28px, 4vw, 64px); }
+.longTerm h3 { font-size: var(--h-m); font-weight: 300; line-height: 1.08; letter-spacing: -0.028em; }
+.longTerm p { max-width: 30em; margin: 22px 0 26px; }
+.longTerm figure { overflow: hidden; margin: 0; border-radius: calc(var(--r-xl) - 12px); }
+.longTerm img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 38%; }
 .greeting { margin-top: 64px; }
 
 @media (max-width: 950px) {
@@ -39,5 +44,9 @@
   .forces li, .forcesEnd { grid-template-columns: 1fr; }
   .painting .glass { width: min(620px, 100%); }
   .painting { align-items: flex-end; min-height: 600px; padding: 14px; }
+  .longTerm { grid-template-columns: 1fr; }
+  .longTerm figure { order: -1; }
+  .longTerm > div { padding: 28px 14px 22px; }
+  .longTerm img { aspect-ratio: 5 / 4; object-position: 50% 30%; }
   .greeting { margin-top: 48px; }
 }

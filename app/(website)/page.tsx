@@ -155,9 +155,15 @@ export default function HomePage() {
             </div>
 
             <div className={styles.longTerm}>
-              <h3>Und wenn du <em>etwas Größeres vorhast.</em></h3>
-              <p>Sechs Monate, exklusiv 1:1. Hast du Lust, Schritt für Schritt zu erleben, wie du in dein Zukunftsbild hineinwächst?</p>
-              <a className={k.textLink} href={ACCOMPANIMENT_URL}>Sprich mich an</a>
+              <div>
+                <h3>Und wenn du <em>etwas Größeres vorhast.</em></h3>
+                <p>Sechs Monate, exklusiv 1:1. Hast du Lust, Schritt für Schritt zu erleben, wie du in dein Zukunftsbild hineinwächst?</p>
+                <a className={k.textLink} href={ACCOMPANIMENT_URL}>Sprich mich an</a>
+              </div>
+              <figure>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/petra-sailer-sprich-mich-an.jpg" alt="Petra Sailer lächelt vor einer sonnigen Natursteinmauer" width="1200" height="1383" loading="lazy" />
+              </figure>
             </div>
           </div>
         </section>
