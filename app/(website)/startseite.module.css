@@ -1,5 +1,12 @@
 /* Startseite. Alles Übrige kommt aus klarheitssitzung/page.module.css (k). */
 .heroPhoto img { object-position: 46% 20%; }
+/* Am Computer zeigt das Foto oben den großen Ausschnitt im Format 4:5, die Spalte richtet sich nach der Höhe */
+@media (min-width: 951px) {
+  .heroLayout.heroLayout { --photo-h: clamp(560px, calc(100svh - 132px), 820px); grid-template-columns: minmax(0, 1fr) min(50% - var(--g) / 2, var(--photo-h) * 0.8); min-height: 0; }
+  .heroLayout .heroPhoto { align-self: center; width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .heroLayout .heroPhoto img { object-position: 50% 50%; }
+  .heroLayout .heroVoice { grid-row: 1 / -1; }
+}
 
 /* Stimme einer Kundin als Glaskarte über der Fotokante */
 .heroVoice { position: relative; z-index: 2; grid-column: 2; grid-row: 4; align-self: end; justify-self: start; width: min(330px, 92%); margin: 0 0 34px -64px; padding: 24px 28px 24px; border-radius: 28px; background: rgb(255 255 255 / 0.62); box-shadow: var(--glass-edge), 0 30px 60px -26px rgb(15 50 58 / 0.55); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }

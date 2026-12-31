@@ -64,7 +64,7 @@ export default function HomePage() {
       <header className={k.hero}>
         <div className={k.wrap}>
           <SiteNav current="/" />
-          <div className={k.heroContent}>
+          <div className={`${k.heroContent} ${styles.heroLayout}`}>
             <figure className={`${k.sideNote} ${styles.heroPhoto}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/petra-sailer-sofa.jpg" alt="Petra Sailer sitzt lächelnd auf einem Sofa, hinter ihr ein Bild in Petrol" width="1100" height="1334" fetchPriority="high" />
