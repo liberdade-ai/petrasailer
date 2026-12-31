@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "./JsonLd";
-import { SITE_NAME, SITE_URL, siteGraph } from "./seo";
+import { IS_PREVIEW, SITE_NAME, SITE_URL, siteGraph } from "./seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     description: "Eigene Antworten. Bewusste Wahl. Konkrete Schritte.",
     images: ["/og-allgemein-warm.png"],
   },
-  robots: {
+  robots: IS_PREVIEW ? { index: false, follow: false } : {
     index: true,
     follow: true,
     googleBot: {
@@ -55,11 +55,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="de-DE">
       <head>
         <JsonLd data={siteGraph} />
-        <script
-          defer
-          src="https://analytics.christiansailer.com/script.js"
-          data-website-id="3c112496-17ee-40ac-af86-a304e9898464"
-        />
+        {IS_PREVIEW ? null : (
+          <script
+            defer
+            src="https://analytics.christiansailer.com/script.js"
+            data-website-id="3c112496-17ee-40ac-af86-a304e9898464"
+          />
+        )}
       </head>
       <body>{children}</body>
     </html>

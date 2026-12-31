@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://petrasailer.com";
+/** Staging und Vorschauen (siehe netlify.toml): nicht in Suchmaschinen, keine Umami-Zählung. */
+export const IS_PREVIEW = Boolean(process.env.NEXT_PUBLIC_VORSCHAU);
 export const SITE_NAME = "Petra Sailer – Dem Eigenen Folgen";
 // Petra arbeitet online für alle Deutschsprachigen (Entscheidung 1.11.2026)
 const GERMAN_SPEAKING_COUNTRIES = [
@@ -84,7 +86,7 @@ export function pageMetadata({
       description: resolvedSocialDescription,
       images: [{ url: socialImage.url, alt: socialImage.alt }],
     },
-    robots: noIndex
+    robots: noIndex || IS_PREVIEW
       ? {
           index: false,
           follow: false,

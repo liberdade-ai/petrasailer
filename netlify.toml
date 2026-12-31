@@ -5,6 +5,14 @@
 [build.environment]
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
+# Staging (Branch "staging") und Vorschauen: noindex und ohne Umami-Zählung.
+# Ausgewertet in app/seo.ts und app/layout.tsx.
+[context.branch-deploy.environment]
+  NEXT_PUBLIC_VORSCHAU = "1"
+
+[context.deploy-preview.environment]
+  NEXT_PUBLIC_VORSCHAU = "1"
+
 [[redirects]]
   from = "/kennenlerngespraech/"
   to = "/kennenlerngespraech/klarheitssitzung/"
