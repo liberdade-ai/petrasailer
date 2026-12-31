@@ -38,7 +38,7 @@ Kontrast auf Papier: Text 13,6 : 1, Nebentext 7,1 : 1, Petrol 9,4 : 1, helleres 
 
 ## Fotos
 
-- Startseite oben: `petra-sailer-sofa.jpg`, am Computer im großen Ausschnitt 4:5 (Petras Wahl, 31. Dezember 2026), darauf eine Kundenstimme auf Glas. „Ich bin Petra.“: `petra-sailer-felswand.jpg`
+- Startseite oben: `petra-sailer-sofa.jpg`, darauf eine Kundenstimme auf Glas. „Ich bin Petra.“: `petra-sailer-felswand.jpg`
 - Startseite, „etwas Größeres vorhast / Sprich mich an“: `petra-sailer-sprich-mich-an.jpg` (seit 31. Dezember 2026, von Petra geschickt)
 - Startseite, Leitsatz „Dem Eigenen Folgen.“: Petras Bild `petra-bild-auge.jpg`. Ein Ausschnitt davon liegt hinter den Gedanken auf Klarheitssitzung, Kontakt und Kennenlernen.
 - Über mich oben: `petra-sailer-balkon.jpg`, bei den Ausbildungen `petra-sailer-ueber-mich-jeans.jpg`
