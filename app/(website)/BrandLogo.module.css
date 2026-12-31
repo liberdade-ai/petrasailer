@@ -9,21 +9,23 @@
   white-space: nowrap;
 }
 
-/* Logo in den Website-Schriften, mit Petra am 2.11.2026 abgestimmt */
+/* Logo in den Website-Schriften, Aufbau mit Petra am 2.11.2026 abgestimmt.
+   Seit 31.12.2026 in Newsreader und Instrument Sans, Breite und Höhe wie vorher. */
 .name {
-  font-family: Georgia, "Gelasio", serif;
-  font-size: 32px;
-  font-weight: 400;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 34px;
+  font-weight: 340;
+  font-variation-settings: "opsz" 60;
   letter-spacing: -.025em;
   line-height: .9;
 }
 
 .tagline {
-  margin-top: 6px;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin-top: 4.5px;
+  font-family: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   font-size: 12.3px;
-  font-weight: 500;
-  letter-spacing: .12em;
+  font-weight: 450;
+  letter-spacing: .135em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -35,6 +37,6 @@
 
 @media (max-width: 700px) {
   .link { width: 182px; }
-  .name { font-size: 28px; }
-  .tagline { margin-top: 5px; font-size: 10.8px; }
+  .name { font-size: 29.75px; }
+  .tagline { margin-top: 3.8px; font-size: 10.8px; }
 }

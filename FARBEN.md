@@ -25,7 +25,7 @@ Kontrast auf Papier: Text 13,6 : 1, Nebentext 7,1 : 1, Petrol 9,4 : 1, helleres 
 - Fließtext, Knöpfe und Menü: Instrument Sans. Keine Versalien außer im Logo.
 - Beide liegen lokal in `public/fonts/`, keine Verbindung zu Google Fonts.
 - Literata und Figtree hat Petra am 30. Oktober 2026 abgewählt.
-- Das Logo bleibt in seiner Form unverändert.
+- Logo: „Petra Sailer“ in Newsreader, „DEM EIGENEN FOLGEN“ in Instrument Sans, Aufbau und Größe unverändert.
 
 ## Regeln
 

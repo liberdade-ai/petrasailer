@@ -210,7 +210,7 @@ export default function ClarityPage() {
           </div>
         </section>
 
-        <section className={styles.offer} id="preise">
+        <section className={styles.offer}>
           <div className={styles.wrap}>
             <h2>Eine Sitzung. <em>Ein Punkt.</em></h2>
             <p className={styles.offerText}>In einer Sitzung geht es um genau einen Punkt: den, der im Hintergrund mitläuft und immer wieder auftaucht. Bring ihn mit, den Rest machen wir zusammen.</p>
@@ -222,7 +222,7 @@ export default function ClarityPage() {
                 </div>
               ))}
             </dl>
-            <h3 className={styles.priceHeading}>Und was <em>kostet das?</em></h3>
+            <h3 className={styles.priceHeading} id="preise">Und was <em>kostet das?</em></h3>
             <div className={styles.priceCards}>
               {PRICES.map((item) => (
                 <div className={styles.priceCard} key={item.title}>
