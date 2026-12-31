@@ -7,9 +7,9 @@ Website von Petra Sailer: Next.js, statisch exportiert, gehostet auf Netlify. Mi
 
 ## Ablauf: immer erst Staging, dann live
 
-Es gibt zwei Branches, beide baut Netlify nach einem Push automatisch:
+Es gibt zwei Branches, beide baut Netlify nach einem Push automatisch, jeder in einem eigenen Netlify-Projekt (`petrasailer-entwurf` und `petrasailer`):
 
-- `staging` → https://staging--petrasailer.netlify.app (Vorschau, für Google gesperrt, ohne Statistik)
+- `staging` → https://petrasailer-entwurf.netlify.app (Vorschau, für Google gesperrt, ohne Statistik)
 - `production` → https://petrasailer.com (live). Einen Branch `main` gibt es nicht.
 
 **Änderung machen**

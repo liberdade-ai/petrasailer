@@ -5,7 +5,8 @@
 [build.environment]
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
-# Staging (Branch "staging") und Vorschauen: noindex und ohne Umami-Zählung.
+# Vorschauen: noindex und ohne Umami-Zählung. Das Staging-Projekt "petrasailer-entwurf"
+# hat dieselbe Variable in seinen Netlify-Einstellungen.
 # Ausgewertet in app/seo.ts und app/layout.tsx.
 [context.branch-deploy.environment]
   NEXT_PUBLIC_VORSCHAU = "1"

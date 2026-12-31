@@ -17,7 +17,7 @@ in `out/`. Netlify veröffentlicht diesen Ordner direkt.
 
 | Branch | Adresse | Zweck |
 | --- | --- | --- |
-| `staging` | https://staging--petrasailer.netlify.app | Änderungen ansehen und freigeben |
+| `staging` | https://petrasailer-entwurf.netlify.app | Änderungen ansehen und freigeben |
 | `production` | https://petrasailer.com | Live |
 
 Jeder Push auf einen der beiden Branches wird von Netlify automatisch gebaut.
