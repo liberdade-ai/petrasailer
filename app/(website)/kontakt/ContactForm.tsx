@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { trackUmamiEvent } from "../../umami";
-import styles from "./page.module.css";
+import styles from "../kompakt.module.css";
 
 type FieldErrors = Partial<Record<"name" | "email" | "message" | "privacy", string>>;
 

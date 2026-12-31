@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "../seo";
 // Wie die Danke-Seite des Kennenlerngesprächs, Text mit Petra am 31.10.2026 abgestimmt.
 import k from "../(website)/klarheitssitzung/page.module.css";
-import styles from "../danke-kennenlerngespraech/page.module.css";
+import styles from "../(website)/kompakt.module.css";
 import ThanksNav from "../(website)/klarheitssitzung/ThanksNav";
 import SiteFooter from "../(website)/klarheitssitzung/SiteFooter";
 import Greeting from "../(website)/klarheitssitzung/Greeting";

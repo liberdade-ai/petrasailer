@@ -3,7 +3,7 @@ import JsonLd from "../../../JsonLd";
 import { pageGraph, pageMetadata, REALLY_YOURS_SOCIAL_IMAGE } from "../../../seo";
 // Gleicher Aufbau wie das Kennenlerngespräch zur Klarheitssitzung, Texte von Petra (30.10.2026).
 import k from "../../klarheitssitzung/page.module.css";
-import styles from "../klarheitssitzung/page.module.css";
+import styles from "../../kompakt.module.css";
 import SiteNav from "../../klarheitssitzung/SiteNav";
 import SiteFooter from "../../klarheitssitzung/SiteFooter";
 import Greeting from "../../klarheitssitzung/Greeting";
@@ -52,7 +52,7 @@ export default function AccompanimentIntroCallPage() {
           <div className={styles.heroContent}>
             <figure className={`${k.sideNote} ${styles.circle} ${styles.heroPhoto}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/petra-sailer-ueber-mich-jeans.jpg" alt="Petra Sailer lacht in Jeansjacke vor einem Bücherregal" width="1000" height="1000" fetchPriority="high" />
+              <img src="/petra-sailer-ueber-mich-lachend.jpg" alt="Petra Sailer sitzt lächelnd vor einer sonnigen Steinmauer" width="860" height="860" fetchPriority="high" />
             </figure>
             <p className={styles.label}>Wirklich Deins. · <span className={k.nowrap}>30 Minuten kennenlernen · kostenfrei</span></p>
             <h1>Du hast <em>etwas Größeres vor?</em></h1>

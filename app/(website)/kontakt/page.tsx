@@ -4,7 +4,7 @@ import { pageGraph, pageMetadata } from "../../seo";
 // Gestaltung wie auf der Klarheitssitzungs-Seite. Ein Formular gibt es bewusst nicht;
 // ContactForm.tsx bleibt liegen, falls später ein echter Versand eingerichtet wird.
 import k from "../klarheitssitzung/page.module.css";
-import styles from "./page.module.css";
+import styles from "../kompakt.module.css";
 import SiteNav from "../klarheitssitzung/SiteNav";
 import SiteFooter from "../klarheitssitzung/SiteFooter";
 import Greeting from "../klarheitssitzung/Greeting";

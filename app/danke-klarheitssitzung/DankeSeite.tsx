@@ -1,6 +1,6 @@
 // Gestaltung wie auf der Klarheitssitzungs-Seite; Aufbau wie auf der Kennenlern-Seite.
 import k from "../(website)/klarheitssitzung/page.module.css";
-import styles from "./danke.module.css";
+import styles from "../(website)/kompakt.module.css";
 import ThanksNav from "../(website)/klarheitssitzung/ThanksNav";
 import SiteFooter from "../(website)/klarheitssitzung/SiteFooter";
 import Greeting from "../(website)/klarheitssitzung/Greeting";

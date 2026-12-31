@@ -1,17 +1,43 @@
 /* Startseite. Alles Übrige kommt aus klarheitssitzung/page.module.css (k). */
+.heroPhoto img { object-position: 46% 20%; }
 
-/* Rundes Foto im Kopf wie auf Über mich */
-.heroPhoto { margin: 0; padding: 0; background: none !important; }
-.heroPhoto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; border-radius: 50%; box-shadow: 0 0 0 2px #FFFFFF, clamp(9px, 1.1vw, 16px) 2px 0 2px #FFFFFF; }
+/* Stimme einer Kundin als Glaskarte über der Fotokante */
+.heroVoice { position: relative; z-index: 2; grid-column: 2; grid-row: 4; align-self: end; justify-self: start; width: min(330px, 92%); margin: 0 0 34px -64px; padding: 24px 28px 24px; border-radius: 28px; background: rgb(255 255 255 / 0.62); box-shadow: var(--glass-edge), 0 30px 60px -26px rgb(15 50 58 / 0.55); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
+.heroVoice blockquote { margin: 0; color: var(--petrol); font-family: var(--serif); font-size: 23px; font-style: italic; font-weight: 380; line-height: 1.28; }
+.heroVoice p { margin-top: 10px !important; color: var(--ink); font-size: 15px; line-height: 1.4; }
+
+/* Zwei Kräfte: links, was los will, rechts die Stimme, die festhält */
+.forces { margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.forces li { display: grid; grid-template-columns: 1fr 1fr; gap: 14px var(--g); align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.forces p { max-width: 32em; }
+.forces .voice { justify-self: start; max-width: 25em; padding: 20px 28px 21px; border-radius: 26px 26px 26px 8px; background: linear-gradient(120deg, #E2ECEB, #EEF2EF); color: var(--petrol); font-family: var(--serif); font-size: clamp(21px, 1.7vw, 25px); font-style: italic; font-weight: 350; line-height: 1.32; }
+.forcesEnd { display: grid; grid-template-columns: 1fr 1fr; gap: 16px var(--g); margin-top: 40px; }
+
+/* Petras eigenes Bild neben ihrem Leitsatz */
+.painting { position: relative; display: flex; align-items: center; justify-content: flex-end; overflow: hidden; min-height: clamp(560px, 56vw, 820px); margin: 0 var(--inset); padding: clamp(20px, 3vw, 48px); border-radius: var(--r-xl); }
+.painting figure { position: absolute; inset: 0; margin: 0; }
+.painting img { width: 100%; height: 100% !important; object-fit: cover; }
+.painting .glass { position: relative; width: min(620px, 46%); padding: clamp(34px, 4vw, 58px); border-radius: var(--r-l); background: rgb(255 253 249 / 0.64); box-shadow: var(--glass-edge), 0 40px 80px -30px rgb(40 26 10 / 0.6); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(26px) saturate(1.5); color: var(--petrol); }
+.painting blockquote { margin: 0; font-family: var(--serif); font-size: clamp(50px, 5.5vw, 84px); font-weight: 270; line-height: 0.98; letter-spacing: -0.035em; }
+.painting blockquote em { font-style: italic; }
+.painting .caption { margin-top: 26px; color: var(--ink); font-size: 16px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .painting img { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes drift { from { transform: scale(1.16); } to { transform: scale(1); } }
 
 .offerActions { margin-top: 44px; }
-/* Lange Begleitung: leiser Zusatz unter der Klarheitssitzung, ohne eigenen Button */
-.longTerm { max-width: var(--measure); margin-top: 110px; }
-.longTerm h3 { margin: 0 0 18px; font-family: var(--serif); font-size: var(--h-s); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; }
-.longTerm p { margin-bottom: 22px; font-size: var(--text); line-height: var(--text-lh); }
+.longTerm { max-width: var(--measure); margin-top: clamp(64px, 7vw, 96px); }
+.longTerm p { margin: 12px 0 18px; }
+.greeting { margin-top: 64px; }
 
-.greeting { margin-top: 100px; }
-@media (max-width: 950px) { .longTerm { margin-top: 70px; } .greeting { margin-top: 60px; } }
-/* Handy: Foto im Kopf mit demselben Abstand nach unten wie der Gedankenkreis der Klarheitssitzung */
-@media (max-width: 950px) { .heroPhoto { margin-bottom: 40px; } }
-@media (min-width: 951px) { .longTerm { max-width: calc(50% - var(--g) / 2); } }
+@media (max-width: 950px) {
+  .heroVoice { align-self: flex-start; width: auto; max-width: 330px; margin: -112px 20px 34px 8px; padding: 18px 22px; }
+  .heroVoice blockquote { font-size: 20px; }
+  .forces li, .forcesEnd { grid-template-columns: 1fr; }
+  .painting .glass { width: min(620px, 100%); }
+  .painting { align-items: flex-end; min-height: 600px; padding: 14px; }
+  .greeting { margin-top: 48px; }
+}

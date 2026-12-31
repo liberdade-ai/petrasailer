@@ -161,7 +161,7 @@ export default function ClarityPage() {
             <ol className={styles.steps}>
               {STEPS.map((step, index) => (
                 <li key={step.title}>
-                  <span className={styles.num} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.num} aria-hidden="true">{index + 1}</span>
                   <h3>{step.title}</h3>
                   <p>{step.text}</p>
                 </li>
@@ -187,7 +187,7 @@ export default function ClarityPage() {
         <section className={styles.about}>
           <div className={`${styles.wrap} ${styles.aboutLayout}`}>
             <div>
-              <h2>Ich bin<br /> <span className={styles.aboutName}>Petra.</span></h2>
+              <h2>Ich bin<br /> <em>Petra.</em></h2>
               <p className={styles.lead}>Klar geführt, persönlich und <span className={styles.nowrap}>immer zurück zu dir.</span></p>
               <p>In der Sitzung stelle ich dir genaue Fragen, greife auf, was du sagst, und frage dort nach, wo etwas noch offen ist. Dabei schauen wir immer von dem aus, was du willst. Von dort zeigen sich neue Möglichkeiten und deine nächsten Schritte.</p>
               <p>Ich lebe in Griechenland und begleite Menschen seit 2021, inzwischen vor allem online.</p>
@@ -198,7 +198,7 @@ export default function ClarityPage() {
             </figure>
           </div>
           <div className={`${styles.wrap} ${styles.voices}`}>
-            <h3>So haben Menschen meine Begleitung erlebt</h3>
+            <h3>So haben Menschen meine Begleitung <em>erlebt</em></h3>
             <ul>
               {VOICES.map((voice) => (
                 <li key={voice.name}>
@@ -269,7 +269,7 @@ export default function ClarityPage() {
             <div className={styles.endBottom}>
               <p>Du hast es in der Hand. Deine erste Klarheitssitzung gibt es zum Einstiegspreis von 150&nbsp;€.</p>
               <div className={styles.heroActions}>
-                <Action className={`${styles.btn} ${styles.btnDark}`} href="#preise" tracking={{ event: "cta_click", cta: "zu_preisen", location: "abschluss" }}>
+                <Action className={styles.btn} href="#preise" tracking={{ event: "cta_click", cta: "zu_preisen", location: "abschluss" }}>
                   Klarheit holen
                 </Action>
                 <Action className={styles.textLink} href={CONSULTATION_URL} tracking={{ event: "cta_click", cta: "kennenlerngespraech", location: "abschluss" }}>

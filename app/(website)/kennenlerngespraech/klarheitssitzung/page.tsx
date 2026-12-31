@@ -3,7 +3,7 @@ import JsonLd from "../../../JsonLd";
 import { pageGraph, pageMetadata } from "../../../seo";
 // Gestaltung, Farben und Schriften kommen von der Klarheitssitzungs-Seite, damit beide Seiten gleich aussehen.
 import k from "../../klarheitssitzung/page.module.css";
-import styles from "./page.module.css";
+import styles from "../../kompakt.module.css";
 import SiteNav from "../../klarheitssitzung/SiteNav";
 import SiteFooter from "../../klarheitssitzung/SiteFooter";
 import Greeting from "../../klarheitssitzung/Greeting";

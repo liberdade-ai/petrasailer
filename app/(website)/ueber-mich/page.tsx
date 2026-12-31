@@ -56,7 +56,7 @@ export default function AboutPage() {
           <div className={k.heroContent}>
             <figure className={`${k.sideNote} ${styles.heroPhoto}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/petra-sailer-ueber-mich-lachend.jpg" alt="Petra Sailer sitzt lächelnd vor einer sonnigen Steinmauer" width="860" height="860" fetchPriority="high" />
+              <img src="/petra-sailer-balkon.jpg" alt="Petra Sailer lacht vor einer sonnigen Steinmauer" width="1024" height="1024" fetchPriority="high" />
             </figure>
             <h1>Hey, ich bin<br /> <em>Petra.</em></h1>
             <div className={k.heroBottom}>
@@ -116,7 +116,7 @@ export default function AboutPage() {
 
         <section className={`${k.about} ${styles.voicesSection}`}>
           <div className={`${k.wrap} ${k.voices} ${styles.voicesTop} ${styles.voicesThree}`}>
-            <h2>Wie andere mich erleben</h2>
+            <h2>Wie andere <em>mich erleben</em></h2>
             <ul>
               <li>
                 <blockquote>„Mit ihrer unerschütterlichen Präsenz und ihrem Dranbleiben hat sie mich konsequent und undramatisch begleitet. Ihre entspannte Klarheit und ihr echtes Engagement wirken ermutigend und tragend – man spürt, dass sie das, was sie heute weitergibt, selbst gründlich durchlebt und erarbeitet hat.“</blockquote>
@@ -140,7 +140,7 @@ export default function AboutPage() {
             <div className={k.statementGrid}>
               <div>
                 <p className={k.standfirst}>Meine eigene Erfahrung ist eine wichtige Quelle meiner Arbeit.</p>
-                <img className={styles.trainingsPhoto} src="/petra-sailer-sofa.jpg" alt="Petra Sailer" width="1100" height="1334" loading="lazy" />
+                <img className={styles.trainingsPhoto} src="/petra-sailer-ueber-mich-jeans.jpg" alt="Petra Sailer lacht in Jeansjacke vor einem Bücherregal" width="1000" height="1000" loading="lazy" />
               </div>
               <div className={k.statementText}>
                 <p>Aber nicht die einzige.</p>

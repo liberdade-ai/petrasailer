@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "../seo";
 // Gestaltung wie auf der Klarheitssitzungs-Seite und den anderen Danke-Seiten.
 import k from "../(website)/klarheitssitzung/page.module.css";
-import styles from "./page.module.css";
+import styles from "../(website)/kompakt.module.css";
 import ThanksNav from "../(website)/klarheitssitzung/ThanksNav";
 import SiteFooter from "../(website)/klarheitssitzung/SiteFooter";
 import Greeting from "../(website)/klarheitssitzung/Greeting";

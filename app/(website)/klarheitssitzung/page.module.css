@@ -1,883 +1,269 @@
+/* Gemeinsame Gestaltung aller Seiten (Entwurf Januar 2027).
+   Farben aus dem Sofafoto: Petrol vom Bild, Greige vom Sofa, dazu Petras Beere zum Handeln.
+   Überschriften in Newsreader, sehr leicht: gerade, dazu ein kursiver Teil im helleren Petrol.
+   Glas nur dort, wo wirklich etwas dahinterliegt: Menü, Fotos, Petras Bild, Farbflächen. */
 .page {
-  --ink: #2A1F27;
-  --paper: #FBF9F5;
-  --acid: #D8AE52;
-  --lav: #DAE2E6;
-  --lav-tief: #BFCDD5;
-  --sand: #E7E3DB;
-  --muted: #5F555A;
-  --line: #BFB8B2;
-  --serif: Georgia, "Gelasio", serif;
-  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --ink: #1B2F33;
+  --muted: #485A5D;
+  --paper: #FCFCFB;
+  --mist: #E4ECEB;
+  --greige: #ECE8E1;
+  --petrol: #0F4C55;
+  --petrol-soft: #4A7379;
+  --berry: #9E2A5B;
+  --line: rgb(15 76 85 / 0.16);
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
 
+  --h-hero: clamp(52px, 7.3vw, 116px);
+  --h-l: clamp(40px, 5.1vw, 78px);
+  --h-m: clamp(34px, 3.8vw, 56px);
+  --h-s: clamp(25px, 2vw, 30px);
+  --text: 18px;
+  --text-lh: 1.65;
+  --measure: 640px;
+  --space: clamp(80px, 9.5vw, 144px);
+  --edge: max(clamp(24px, 6.8vw, 92px), calc((100vw - 1360px) / 2));
+  --g: clamp(32px, 5vw, 80px);
+  --inset: clamp(10px, 2.5vw, 32px);
+  --panel-pad: max(24px, calc(var(--edge) - var(--inset)));
+  --r-xl: clamp(26px, 3vw, 44px);
+  --r-l: clamp(22px, 2.2vw, 32px);
+  --glass: rgb(255 255 255 / 0.58);
+  --glass-edge: inset 0 0 0 1px rgb(255 255 255 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --lift: 0 24px 60px -24px rgb(15 60 68 / 0.28);
+  /* Lichtflächen in den Farben von Petras Bild */
+  --light-cool: radial-gradient(60% 70% at 88% 8%, rgb(118 178 182 / 0.55), transparent 70%), radial-gradient(50% 60% at 6% 96%, rgb(232 196 150 / 0.5), transparent 72%), linear-gradient(#DDE9E8, #E9EDEA);
+  --light-warm: radial-gradient(55% 75% at 92% 92%, rgb(130 182 184 / 0.42), transparent 70%), radial-gradient(50% 65% at 8% 6%, rgb(236 205 168 / 0.55), transparent 72%), linear-gradient(#EFE9E0, #ECE8E1);
+  --axis: 5fr 7fr; /* eine senkrechte Achse für alle Abschnitte */
+
+  display: flow-root;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 18px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
+  font-size: var(--text);
+  line-height: var(--text-lh);
 }
-
-.page ::selection { background: var(--acid); color: var(--ink); }
-.page :focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
+/* iPad hoch und quer: spürbar mehr Luft an den Seiten */
+@media (min-width: 601px) and (max-width: 1200px) { .page { --edge: clamp(60px, 8.4vw, 96px); } }
+.page ::selection { background: var(--petrol); color: #fff; }
+.page :focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; }
 .page a { color: inherit; text-decoration: none; }
 .page p { margin: 0; }
 .page img { display: block; max-width: 100%; height: auto; }
-
-.page h1,
-.page h2,
-.page h3 {
+.page h1, .page h2, .page h3 {
   max-width: none;
   margin: 0;
-  color: inherit;
+  color: var(--petrol);
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 300;
+  font-optical-sizing: auto;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
 }
-.page h1 em,
-.page h2 em { font-weight: 400; font-style: italic; }
+.page h1 em, .page h2 em, .page h3 em { color: var(--petrol-soft); font-style: italic; letter-spacing: -0.032em; }
+.page h1 { font-size: var(--h-hero); line-height: 0.98; letter-spacing: -0.038em; }
+.page h2 { font-size: var(--h-l); line-height: 1.04; }
+.page h3 { font-size: var(--h-s); font-weight: 380; line-height: 1.22; letter-spacing: -0.015em; }
 
-.wrap { width: min(1450px, calc(100% - 100px)); margin: 0 auto; }
-
-.skipLink { position: absolute; left: -9999px; }
-.skipLink:focus { left: 16px; top: 16px; z-index: 10; padding: 10px 14px; background: var(--acid); color: var(--ink); }
-
-/* Knöpfe und Textlinks */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 28px;
-  padding: 18px 22px;
-  background: var(--acid);
-  color: var(--ink) !important;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-.btn:hover { transform: translateY(-3px); background: var(--lav-tief); }
-.btnDark { background: var(--ink); color: var(--paper) !important; }
-.btnDark:hover { background: var(--lav-tief); color: var(--ink) !important; }
-.textLink {
-  display: inline-block;
-  padding-bottom: 6px;
-  border-bottom: 1px solid currentColor;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: box-shadow 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-.textLink:hover,
-.inlineLink:hover { box-shadow: inset 0 -8px 0 var(--acid); }
-.hero .textLink:hover { box-shadow: none; color: var(--acid); }
-.end .textLink:hover { box-shadow: inset 0 -8px 0 var(--lav-tief); }
-/* Bei den Preisen (dunkler Grund) gelb, beim Hover ganz hinterlegt, ohne dass sich etwas verschiebt */
-
-/* Hero */
-.hero { position: relative; display: flex; flex-direction: column; overflow: hidden; min-height: min(100svh, 960px); background: var(--ink); color: var(--paper); }
-.hero > .wrap { display: flex; flex: 1; flex-direction: column; }
-.nav {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 100px;
-  border-bottom: 1px solid rgb(255 255 255 / 0.3);
-}
-.navLinks { display: flex; align-items: center; gap: 36px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
-.navDesktop { display: flex; gap: 36px; }
-.navLinks a:not(.navCta):hover,
-.navLinks a[aria-current="page"] { color: var(--acid); }
-.menu { display: none; }
-.ctaShort { display: none; }
-.navCta { white-space: nowrap; padding: 16px 22px; background: var(--acid); color: var(--ink) !important; transition: background-color 0.2s ease; }
-.navCta:hover { background: var(--lav-tief); }
-.navCta:hover { text-decoration: none !important; }
-
-.heroContent { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; justify-content: center; padding: clamp(16px, 2vh, 40px) 0 clamp(60px, 9vh, 120px); }
-.hero h1 {
-  max-width: none;
-  margin: 0 0 clamp(70px, 14vh, 190px);
-  font-size: clamp(60px, min(7.6vw, 12.5vh), 146px);
-  line-height: 0.98;
-  letter-spacing: -0.055em;
-}
-.hero h1 em { color: var(--acid); white-space: nowrap; }
-.heroBottom { display: flex; justify-content: space-between; align-items: end; gap: 40px; }
-.heroQuestion { max-width: 760px; font-family: var(--serif); font-size: clamp(24px, min(2.9vw, 4.4vh), 44px); font-style: italic; line-height: 1.24; }
-.heroActions { display: flex; align-items: center; gap: 28px; }
-.heroCta { display: flex; flex-direction: column; gap: 20px; }
-.sideNote {
-  position: absolute;
-  top: 30%;
-  right: clamp(0px, 6vw, 110px);
-  color: #B1A5A9;
-  font-family: var(--serif);
-  font-size: clamp(18px, 1.5vw, 24px);
-  font-style: italic;
-  line-height: 1.8;
-  text-align: right;
-  rotate: -3deg;
-}
-.sideNote span { display: block; }
-@media (min-width: 1700px) {
-  .sideNote { top: 44%; right: 0; }
-}
-.sideNote span:nth-child(3) { opacity: 0.6; }
-
-/* Aussage, gesetzt wie eine Magazinseite */
-.statement { padding: 160px 0 150px; }
-.statement h2 { margin: 0 0 70px; font-size: clamp(56px, 7.4vw, 118px); line-height: 1.02; letter-spacing: -0.055em; }
-.statement h2 em { color: #4E7377; }
-/* rechte Spalte beginnt auf derselben Kante wie der gelbe Satz darunter (32 %) */
-.statementGrid { display: grid; grid-template-columns: calc(32% - 60px) 1fr; gap: 60px; align-items: start; }
-.standfirst {
-  max-width: 440px;
-  font-family: var(--serif);
-  font-size: clamp(26px, 2.5vw, 38px);
-  font-style: italic;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-.statementText { max-width: 640px; }
-.statementText p { margin-bottom: 26px; color: var(--muted); font-size: 19px; line-height: 1.7; }
-.statementText .lead { margin: 44px 0 0; }
-
-/* Größerer Einstiegssatz unter einer Überschrift */
-.page .lead {
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(24px, 2.2vw, 34px);
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-}
+.wrap { margin: 0 var(--edge); }
 .nowrap { white-space: nowrap; }
+.page [id="preise"], .page [id="termin"], .page [id="inhalt"] { scroll-margin-top: 100px; }
+.skipLink { position: absolute; left: -9999px; }
+.skipLink:focus { left: 16px; top: 16px; z-index: 10; padding: 10px 14px; background: var(--petrol); color: #fff; }
+.page .label { margin-bottom: 22px; color: var(--muted); font-size: 16px; }
+.page .lead { color: var(--petrol); font-family: var(--serif); font-size: clamp(23px, 1.95vw, 29px); font-weight: 330; line-height: 1.34; letter-spacing: -0.008em; }
 
-/* Leitgedanke */
-.interlude { padding: 100px 0; background: var(--acid); }
-.interlude blockquote {
-  margin: 0 0 0 32%;
-  font-family: var(--serif);
-  font-size: clamp(44px, 6.4vw, 104px);
-  font-style: italic;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-}
+/* Knöpfe und Links */
+.page .btn, .page .cardButton { display: inline-flex; align-items: center; justify-content: center; padding: 17px 30px; border-radius: 999px;
+  background: linear-gradient(#AE3368, #942454); color: #fff; font-size: 16.5px; font-weight: 550; line-height: 1.3;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 14px 28px -14px rgb(148 36 84 / 0.65); transition: filter 0.2s ease, box-shadow 0.2s ease; }
+.page .btn:hover, .page .cardButton:hover { filter: brightness(1.1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 18px 34px -14px rgb(148 36 84 / 0.8); }
+
+.textLink, .inlineLink { color: var(--petrol); font-weight: 550; text-decoration: underline !important; text-decoration-color: rgb(15 76 85 / 0.4) !important; text-decoration-thickness: 1px !important; text-underline-offset: 6px; }
+.textLink:hover, .inlineLink:hover { text-decoration-color: var(--petrol) !important; }
+.heroActions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+/* Der zweite Weg neben dem Hauptknopf: Glas statt Farbe */
+.page .heroActions .textLink { padding: 16px 28px; border-radius: 999px; background: rgb(255 255 255 / 0.5); box-shadow: inset 0 0 0 1px rgb(15 76 85 / 0.2); font-size: 16.5px; line-height: 1.3; text-decoration: none !important; transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+.page .heroActions .textLink:hover { background: #fff; box-shadow: inset 0 0 0 1px rgb(15 76 85 / 0.45); }
+
+/* Kopfzeile */
+.nav { position: fixed; z-index: 40; top: 14px; right: calc(var(--edge) - 26px); left: calc(var(--edge) - 26px); display: flex; align-items: center; justify-content: space-between; height: 76px; padding: 0 12px 0 28px; }
+.nav::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 999px; background: rgb(252 252 251 / 0.66); box-shadow: var(--glass-edge), 0 18px 44px -22px rgb(15 60 68 / 0.38); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); }
+.navLinks { display: flex; align-items: center; gap: 32px; color: var(--ink); font-size: 16.5px; font-weight: 480; }
+.navDesktop { display: flex; gap: 6px; }
+.navDesktop a { padding: 9px 16px; border-radius: 999px; transition: background-color 0.2s ease; }
+.navDesktop a:hover, .navDesktop a[aria-current="page"] { background: rgb(15 76 85 / 0.09); }
+.page .navCta { padding: 14px 24px; border-radius: 999px; background: var(--petrol); color: #fff; font-weight: 550; line-height: 1.4; white-space: nowrap; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2); transition: background-color 0.2s ease; }
+.page .navCta:hover { background: #17626D; }
+.menu, .ctaShort { display: none; }
+.page .brand > span:first-child { color: var(--petrol); }
+.page .brand > span:last-child { color: var(--berry); }
+.thanksLink { margin-right: 18px; font-weight: 550; text-decoration: underline !important; text-underline-offset: 6px; }
+
+/* Kopf: Text links, rechts Porträt oder Petras Bild mit Gedanken aus Glas */
+.hero { position: relative; padding: 108px 0 24px; background: radial-gradient(48% 62% at 82% 22%, rgb(150 196 198 / 0.4), transparent 72%), radial-gradient(40% 46% at 0% 58%, rgb(236 208 174 / 0.4), transparent 74%); }
+.heroContent { display: grid; grid-template-columns: 7fr 5fr; grid-template-rows: 1fr auto auto 1fr; column-gap: var(--g); min-height: clamp(560px, calc(100svh - 132px), 820px); }
+.heroContent > :global(p) { grid-column: 1; grid-row: 1; align-self: end; }
+.heroContent h1 { grid-column: 1; grid-row: 2; }
+.heroBottom { grid-column: 1; grid-row: 3; margin-top: 36px; padding-bottom: 20px; }
+.page .heroQuestion { max-width: 580px; color: var(--ink); font-family: var(--serif); font-size: clamp(22px, 1.95vw, 29px); font-weight: 330; line-height: 1.36; letter-spacing: -0.008em; }
+.heroCta { margin-top: 40px; }
+
+.sideNote { position: relative; grid-column: 2; grid-row: 1 / -1; overflow: hidden; min-height: 100%; margin: 0; border-radius: var(--r-xl); box-shadow: var(--lift); }
+.sideNote > img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; }
+div.sideNote { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 18px; padding: 40px clamp(20px, 2.4vw, 36px);
+  background: url("/petra-bild-auge.jpg") 47% 50% / auto 235%; color: var(--petrol); font-family: var(--serif); font-size: clamp(21px, 1.85vw, 28px); font-style: italic; font-weight: 360; line-height: 1.25; }
+div.sideNote span { padding: 18px 26px 19px; border-radius: 26px 26px 26px 8px; background: rgb(255 255 255 / 0.8); box-shadow: var(--glass-edge), 0 18px 40px -20px rgb(4 30 60 / 0.6); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); }
+div.sideNote span:nth-child(2) { align-self: flex-end; border-radius: 26px 26px 8px 26px; }
+div.sideNote span:nth-child(3) { margin-left: 8%; }
+
+/* Abschnitte */
+.statement, .process, .offer, .about, .faq, .story, .end { padding: var(--space) 0; }
+.statementGrid, .split, .faqGrid { display: grid; grid-template-columns: var(--axis); gap: 32px var(--g); align-items: start; }
+.statement h2 { max-width: 18em; margin-bottom: clamp(36px, 4.5vw, 64px); }
+.page .lead, .page .heroQuestion, .page p { text-wrap: pretty; }
+.page .standfirst { max-width: 20em; text-wrap: balance; color: var(--petrol); font-family: var(--serif); font-size: clamp(24px, 2.1vw, 31px); font-style: italic; font-weight: 320; line-height: 1.32; letter-spacing: -0.01em; }
+.statementText, .split p, .aboutLayout p, .faq details p, .offerText, .coachingNote, .priceNote, .endBottom > p { max-width: var(--measure); }
+.statementText p + p { margin-top: 22px; }
+.statementText .lead { margin-top: 36px !important; }
+.split h2, .story h2, .faq h2 { font-size: var(--h-m) !important; line-height: 1.08 !important; }
+.split p + p { margin-top: 20px; }
+.split .lead + p { margin-top: 24px; }
+.split p + .lead { margin-top: 32px; }
+
+.interlude { margin: 0 var(--inset); padding: clamp(84px, 10vw, 160px) 0; border-radius: var(--r-xl); background: var(--light-cool); }
+.interlude .wrap { margin: 0 var(--panel-pad); }
+.interlude blockquote { margin: 0; color: var(--petrol); font-family: var(--serif); font-size: clamp(44px, 6.6vw, 104px); font-style: italic; font-weight: 250; line-height: 1.02; letter-spacing: -0.035em; }
 
 /* Vier Schritte */
-.process { padding: 135px 0 145px; background: var(--lav); }
-/* Zweispaltig: Überschrift links, Text rechts */
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: start; }
-.split h2 { font-size: clamp(52px, 5.8vw, 92px); line-height: 1.04; letter-spacing: -0.05em; }
-.split h2 em { color: #4E7377; }
-.split p { max-width: 600px; margin-bottom: 18px; color: var(--muted); }
-.split .lead { margin-bottom: 26px; }
-.split p:last-child { margin-bottom: 0; }
-.process .split { margin-bottom: 90px; }
-.process .split h2 { font-size: clamp(48px, 5vw, 80px); }
-.steps { margin: 0; padding: 0; list-style: none; border-top: 1px solid #8E9BA3; }
-.steps li {
-  display: grid;
-  grid-template-columns: 110px minmax(230px, 1fr) 1.1fr;
-  gap: 35px;
-  align-items: baseline;
-  padding: 35px 0 43px;
-  border-bottom: 1px solid #8E9BA3;
-}
-.num { font-family: var(--serif); font-size: 43px; font-style: italic; }
-.steps h3 { font-size: clamp(26px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -0.03em; }
-.steps p { max-width: 460px; color: var(--muted); font-size: 17px; }
+.steps { margin: clamp(56px, 6vw, 88px) 0 0; padding: 0; border-bottom: 1px solid var(--line); list-style: none; }
+.steps li { --left: calc((100% - var(--g)) * 5 / 12); display: grid; grid-template-columns: 60px calc(var(--left) - 60px) 1fr; align-items: baseline; padding: 30px 0 32px; border-top: 1px solid var(--line); }
+.num { color: var(--berry); font-family: var(--serif); font-size: 40px; font-style: italic; font-weight: 300; line-height: 1; }
+.steps p { max-width: calc(var(--measure) + var(--g)); padding-left: var(--g); }
 
-/* Rahmen */
-.offer { padding: 135px 0; background: var(--ink); color: var(--paper); }
-.offer h2 { font-size: clamp(52px, 5.8vw, 90px); line-height: 1.04; letter-spacing: -0.05em; }
-.offer h2 em { color: var(--acid); }
-.offer h2 { margin-bottom: 60px; }
-.offerText { max-width: 520px; margin: 0 !important; color: #DACDD0; }
+.story .wrap, .offer .wrap, .end .wrap { margin: 0 var(--panel-pad); }
+.story { margin: 0 var(--inset); border-radius: var(--r-xl); background: var(--light-warm); }
 
-/* Geschichte aus der Praxis */
-.story { padding: 170px 0; background: var(--lav); }
-.story .split { gap: 130px; }
-.story .label { margin-bottom: 44px; }
-.story h2 { font-size: clamp(44px, 4.4vw, 72px); line-height: 1.08; }
-.story .lead { margin-top: 34px; }
+/* Über mich im Kurzformat und Stimmen */
+.aboutLayout { display: grid; grid-template-columns: var(--axis); gap: 40px var(--g); align-items: center; }
+.aboutPhoto { order: -1; margin: 0; }
+.aboutPhoto img { width: 100%; aspect-ratio: 4 / 5; border-radius: var(--r-xl); object-fit: cover; box-shadow: var(--lift); }
+.aboutLayout h2 { margin-bottom: 24px; }
+.aboutLayout h2 :global(br) { display: none; }
+.aboutLayout p + p { margin-top: 20px; }
+.aboutLayout .textLink { display: inline-block; margin-top: 28px; }
+.aboutName { color: inherit; }
+.voices { margin-top: var(--space); }
+.voices h2, .voices h3 { margin-bottom: 36px; font-size: var(--h-m) !important; font-weight: 300 !important; line-height: 1.08; letter-spacing: -0.028em !important; }
+.voices ul { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--g); margin: 0; padding: 36px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.voices blockquote { margin: 0 0 20px; color: var(--petrol); font-family: var(--serif); font-size: clamp(20px, 1.55vw, 23px); font-weight: 360; line-height: 1.46; }
+.voices li p { color: var(--muted); font-size: 16px; }
 
-/* Kleine Abschnittsbeschriftung über den Überschriften */
-.page .label {
-  margin-bottom: 26px;
-  color: #4E7377;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.hero .label { color: #CBBFC3; }
+/* Angebot und Preise */
+.offer { margin: 0 var(--inset); border-radius: var(--r-xl); background: var(--light-cool); }
+.offer h2 { margin-bottom: 24px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: clamp(40px, 5vw, 64px) 0 0; padding: 34px 0; border-radius: var(--r-l); background: var(--glass); box-shadow: var(--glass-edge), var(--lift); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+.facts > div { padding: 2px clamp(22px, 2.8vw, 42px); }
+.facts > div + div { border-left: 1px solid var(--line); }
+.facts dt { margin-bottom: 6px; color: var(--muted); font-size: 16px; }
+.facts dd { margin: 0; color: var(--petrol); font-family: var(--serif); font-size: clamp(21px, 1.7vw, 25px); font-weight: 380; line-height: 1.3; }
+.page .priceHeading { margin: clamp(72px, 8vw, 112px) 0 36px; font-size: var(--h-m); font-weight: 300; line-height: 1.08; letter-spacing: -0.028em; }
+.priceCards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.5vw, 22px); }
+.priceCard { display: flex; flex-direction: column; align-items: flex-start; padding: 40px clamp(24px, 2.6vw, 40px); border-radius: var(--r-l); background: var(--glass); box-shadow: var(--glass-edge), var(--lift); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
 
-/* Über mich */
-.about { padding: 140px 0; }
-.aboutLayout { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 100px; align-items: center; }
-.about h2 { margin: 0 0 30px; font-size: clamp(64px, 7.8vw, 120px); line-height: 0.99; letter-spacing: -0.055em; }
-.about p { max-width: 600px; margin-bottom: 18px; line-height: 1.75; }
-.page .about .lead { margin-bottom: 26px; line-height: 1.28; }
-.about .textLink { margin-top: 14px; }
-.aboutPhoto {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 5;
-  margin: 0;
-  background: #EDE5D8;
-}
-.aboutPhoto::before { content: ""; position: absolute; inset: 6%; border: 1px solid #BCAE9C; }
-.aboutPhoto img {
-  position: relative;
-  width: 74%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 50%;
-  /* Weiße Sichel wie im Entwurf: rundum fein, rechts breiter */
-  box-shadow: 0 0 0 2px #FBF9F5, clamp(9px, 1.1vw, 16px) 2px 0 2px #FBF9F5;
-}
-.aboutPhoto figcaption { position: absolute; bottom: 11%; left: 12%; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
-
-/* Stimmen */
-.voices { margin-top: 120px; padding-top: 55px; border-top: 1px solid var(--line); }
-.voices h3 { margin-bottom: 45px; font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -0.02em; }
-/* Spaltenzahl richtet sich nach der Zahl der Stimmen */
-.voices ul { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 60px; margin: 0; padding: 0; list-style: none; }
-.voices blockquote { margin: 0 0 20px; font-family: var(--serif); font-size: clamp(21px, 1.7vw, 26px); font-style: italic; line-height: 1.35; letter-spacing: -0.01em; }
-.voices li p { color: var(--muted); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
-
-/* Preise */
-.faq h2 { margin-bottom: 70px; font-size: clamp(50px, 5.8vw, 90px); line-height: 1.04; letter-spacing: -0.05em; }
-.faq h2 { font-size: clamp(46px, 4.6vw, 74px); }
-.faq h2 em { color: #4E7377; }
-.page .priceHeading { margin: 0 0 34px; font-size: clamp(36px, 3.4vw, 54px); line-height: 1.06; letter-spacing: -0.045em; }
-.priceHeading em { color: var(--acid); }
-.price { color: var(--acid); font-family: var(--serif); font-size: 46px; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; }
-.priceNote { margin-top: 0 !important; padding-top: 20px; border-top: 1px solid #4A3D46; color: #BBAEB2; font-size: 14px; line-height: 1.6; }
-.coachingNote { max-width: 760px; margin-top: 90px !important; color: #DACDD0; font-size: 18px; }
+.priceCard small { margin-top: 8px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.page .price { margin-top: auto; padding-top: 44px; color: var(--petrol); font-family: var(--serif); font-size: clamp(56px, 5.2vw, 78px); font-weight: 250; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+.page .rate { margin-top: 10px; color: var(--muted); font-size: 16px; }
+.priceCard .cardButton { align-self: stretch; margin-top: 28px; }
+.page .priceNote { margin-top: 24px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.page .coachingNote { margin-top: 44px; }
 
 /* Fragen */
-.faq { padding: 120px 0; }
-.faqGrid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 100px; }
-.faq details { padding: 23px 0; border-top: 1px solid #B6AFA9; }
-.faq details:last-child { border-bottom: 1px solid #B6AFA9; }
-.faq summary {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-family: var(--serif);
-  font-size: 27px;
-  cursor: pointer;
-  list-style: none;
-}
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0; color: var(--petrol); font-family: var(--serif); font-size: clamp(21px, 1.7vw, 25px); font-weight: 380; line-height: 1.3; cursor: pointer; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font-family: var(--sans); font-size: 29px; font-weight: 300; }
+.faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--mist); font-family: var(--sans); font-size: 22px; font-weight: 400; line-height: 1; }
 .faq details[open] summary::after { content: "−"; }
-.faq details p { max-width: 580px; margin: 20px 40px 0 0; color: var(--muted); }
-.inlineLink { color: var(--ink) !important; font-weight: 600; text-decoration: underline !important; text-decoration-color: var(--ink); text-underline-offset: 4px; transition: box-shadow 0.2s ease; }
+.faq details p { padding-bottom: 28px; }
 
 /* Abschluss */
-.end { padding: 145px 0 125px; background: var(--acid); }
-.end h2 { max-width: 1050px; margin: 0 0 55px; font-size: clamp(72px, 9.6vw, 164px); line-height: 0.96; letter-spacing: -0.065em; }
-.endBottom { display: flex; justify-content: space-between; align-items: end; gap: 30px; }
-.endBottom > p { max-width: 560px; font-size: 20px; line-height: 1.6; }
-.endContact { margin-top: 60px !important; padding-top: 26px; border-top: 1px solid rgb(42 31 39 / 0.25); font-size: 16px; }
-.endContact a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.end { margin: 0 var(--inset) var(--inset); border-radius: var(--r-xl); background: var(--light-warm); }
+.end h2 { margin-bottom: 28px; }
+.endBottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 36px var(--g); }
+.page .endContact { margin-top: 56px; color: var(--muted); }
+.endContact a { color: var(--petrol); font-weight: 600; text-decoration: underline !important; text-underline-offset: 5px; }
+
+/* Petras Gruß */
+.greeting { display: flex; align-items: center; gap: 24px; }
+.page .greeting img { flex: none; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; }
+.page .greetingLarge img { width: 150px; height: 150px; }
+.page .greetingText { margin: 0; color: var(--ink); font-family: var(--serif); font-size: clamp(22px, 1.75vw, 26px); font-weight: 360; line-height: 1.3; }
+.page .signature { margin: 2px 0 0; color: var(--berry); font-family: var(--serif); font-size: 26px; font-style: italic; font-weight: 340; }
 
 /* Fuß */
-.footer { padding: 42px 0; background: var(--ink); color: #DACDD0; font-size: 15px; }
-.footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 30px; }
+.footer { margin: 0 var(--inset) var(--inset); padding: 72px 0 34px; border-radius: var(--r-xl); background: radial-gradient(60% 120% at 90% 0%, rgb(60 138 146 / 0.45), transparent 70%), var(--petrol); color: #fff; font-size: 17px; }
+.footer .wrap { margin: 0 var(--panel-pad); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; }
+.page .footer .brand > span { color: #fff; }
+.footerNav { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.footer nav a:hover, .footer p a:hover, .footer nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+.footerBottom { display: flex; flex-wrap: wrap; grid-column: 1 / -1; justify-content: space-between; gap: 12px 30px; margin-top: 16px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / 0.25); color: #DCE8E7; font-size: 15px; }
 .footerLinks { display: flex; gap: 25px; }
-.footerLinks a:hover,
-.footer p a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.footer p { color: #BBAEB2; font-size: 14px; }
 
 @media (max-width: 950px) {
-  .wrap { width: min(100% - 46px, 760px); }
-  .nav { height: 80px; }
-  .navLinks { gap: 15px; }
+  .page { --text: 17px; }
   .navDesktop { display: none; }
-  .nav { position: relative; }
+  .nav { top: 10px; right: var(--inset); left: var(--inset); height: 66px; padding: 0 12px 0 20px; }
+  .navLinks { gap: 6px; }
   .menu { display: block; }
-  .menu summary { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-right: -8px; cursor: pointer; list-style: none; }
+  .menu summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; cursor: pointer; list-style: none; }
   .menu summary::-webkit-details-marker { display: none; }
-  .menuIcon,
-  .menuIcon::before,
-  .menuIcon::after { display: block; width: 22px; height: 2px; background: var(--paper); transition: transform 0.2s ease, background-color 0.2s ease; }
+  .menuIcon, .menuIcon::before, .menuIcon::after { display: block; width: 22px; height: 2px; background: var(--petrol); transition: transform 0.2s ease; }
   .menuIcon { position: relative; }
-  .menuIcon::before,
-  .menuIcon::after { content: ""; position: absolute; left: 0; }
+  .menuIcon::before, .menuIcon::after { content: ""; position: absolute; left: 0; }
   .menuIcon::before { top: -7px; }
   .menuIcon::after { top: 7px; }
   .menu[open] .menuIcon { background: transparent; }
   .menu[open] .menuIcon::before { transform: translateY(7px) rotate(45deg); }
   .menu[open] .menuIcon::after { transform: translateY(-7px) rotate(-45deg); }
-  .menuPanel {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    padding: 10px 0 26px;
-    border-bottom: 1px solid rgb(255 255 255 / 0.3);
-    background: var(--ink);
-  }
-  .menuPanel a { padding: 14px 0; font-size: 16px; }
-  .hero { min-height: 0; }
-  .heroContent { padding: 90px 0 100px; }
-  .hero h1 { font-size: clamp(60px, 10.5vw, 100px); margin-bottom: 55px; }
-  .heroBottom { flex-direction: column; align-items: start; }
-  .sideNote { display: none; }
-  .statement { padding: 110px 0; }
-  .interlude blockquote { margin-left: 0; }
-  .statementGrid { grid-template-columns: 1fr; gap: 34px; }
-  .statement h2 { margin-bottom: 40px; }
-  .faqGrid { grid-template-columns: 1fr; gap: 10px; }
-  .process, .offer, .about, .faq, .story { padding: 90px 0; }
-  .split { grid-template-columns: 1fr; gap: 30px; }
-  .process .split { margin-bottom: 55px; }
-  .story .lead { margin-top: 26px; }
-  .voices { margin-top: 80px; padding-top: 45px; }
-  .voices h3 { margin-bottom: 30px; }
-  .voices ul { grid-auto-flow: row; grid-template-columns: 1fr; gap: 36px; }
-  .steps li { grid-template-columns: 50px 1fr; gap: 12px 20px; }
-  .steps p { grid-column: 2; }
-  .aboutLayout { grid-template-columns: 1fr; gap: 25px; }
-  .aboutPhoto { width: min(100%, 520px); }
-  .end { padding: 100px 0; }
-  .endBottom { flex-direction: column; align-items: start; }
-}
+  .menuPanel { position: absolute; top: calc(100% + 8px); right: 0; left: 0; display: flex; flex-direction: column; padding: 14px 24px; border-radius: 26px; background: rgb(252 252 251 / 0.88); box-shadow: var(--glass-edge), 0 24px 50px -20px rgb(15 60 68 / 0.5); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); font-family: var(--serif); font-size: 24px; }
+  .menuPanel a { padding: 13px 0; }
 
+  .hero { padding: 88px 0 8px; }
+  .heroContent { display: flex; flex-direction: column; min-height: 0; }
+  .sideNote { flex: none; min-height: 0; }
+  figure.sideNote { height: min(112vw, 640px); margin: 0 calc(var(--inset) - var(--edge)) 34px; }
+  div.sideNote { order: 9; margin-top: 56px; padding: 44px 20px; }
+  .heroContent > :global(p) { align-self: auto; margin-top: 24px; }
+  .heroBottom { margin-top: 24px; }
+  .heroCta { margin-top: 30px; }
+
+  .statementGrid, .split, .faqGrid, .aboutLayout { grid-template-columns: 1fr; }
+  .aboutPhoto { max-width: 520px; }
+  .steps li { grid-template-columns: 48px 1fr; gap: 10px 0; }
+  .steps p { grid-column: 2; padding-left: 0; }
+  .voices ul { grid-auto-flow: row; gap: 40px; }
+  .facts { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
+  .facts > div + div { padding-top: 20px; border-top: 1px solid var(--line); border-left: 0; }
+  .priceCards { grid-template-columns: 1fr; }
+  .priceCard { padding: 30px 24px 32px; }
+
+  .page .price { padding-top: 28px; }
+  .rate[aria-hidden] { display: none; }
+  .footer .wrap { grid-template-columns: 1fr; }
+  .footerNav { flex-direction: column; }
+}
 @media (max-width: 600px) {
-  .wrap { width: calc(100% - 32px); }
-  .navCta { padding: 12px 16px; font-size: 13px; }
   .ctaLong { display: none; }
   .ctaShort { display: inline; }
-  .heroContent { padding: 70px 0 90px; }
-  .hero h1 { font-size: clamp(48px, 12.5vw, 76px); margin-bottom: 44px; }
-  .hero h1 em { white-space: normal; }
-  .heroQuestion { font-size: 26px; }
-  .heroActions { flex-direction: column; align-items: start; gap: 22px; }
-  .statement h2 { font-size: clamp(42px, 11vw, 70px); }
-  .interlude { padding: 75px 0; }
-  .interlude blockquote { font-size: 48px; }
-  .split h2, .offer h2, .faq h2 { font-size: 50px; }
-  .priceHeading { font-size: 38px; }
-  .story h2 { font-size: 44px; }
-  .page .label { margin-bottom: 20px; font-size: 11px; }
-  .process .split h2 { font-size: 44px; }
-  .standfirst { font-size: 25px; }
-  .statementText p { font-size: 17px; margin-bottom: 20px; }
-  .statementText .lead { margin-top: 32px; }
-  .page .lead { font-size: 23px; }
-  .steps h3 { font-size: 27px; }
-  .about h2 { font-size: 72px; }
-  .price { font-size: 34px; }
-  .faq summary { font-size: 23px; }
-  .end h2 { font-size: clamp(56px, 14vw, 90px); }
-  .footer .wrap { flex-direction: column; align-items: start; }
+  .page .navCta { padding: 11px 19px; }
+  .page .greeting img { width: 84px; height: 84px; }
+  .page .greetingLarge img { width: 110px; height: 110px; }
 }
+@media (prefers-reduced-motion: reduce) { .page * { transition: none !important; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn, .navCta, .textLink { transition: none; }
-  .btn:hover { transform: none; }
+@media (prefers-reduced-transparency: reduce) {
+  .page { --glass: #FCFCFB; }
+  .nav::before, .menuPanel, div.sideNote span { background: var(--paper); }
 }
-
-
-/* Logo in der neuen Palette: Papierweiß und Limette auf Aubergine */
-.page .brand > span:first-child { color: var(--paper); }
-.page .brand > span:last-child { color: var(--acid); }
-
-/* Helle, leuchtende Flächen statt Aubergine (Hero und Angebot) */
-.page { --flash: #EBD7AE; --flash-line: rgb(42 31 39 / 0.22); }
-.hero,
-.offer { background: var(--flash); color: var(--ink); }
-.nav { border-bottom-color: var(--flash-line); }
-.hero .brand > span:first-child { color: var(--ink); }
-.hero .brand > span:last-child { color: var(--ink); opacity: 0.7; }
-.navLinks a:not(.navCta):hover,
-.navLinks a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
-.hero h1 em,
-.offer h2 em,
-.priceHeading em { color: var(--ink); }
-.hero .label,
-.sideNote { color: var(--ink); opacity: 0.7; }
-.hero .heroQuestion { color: var(--ink); }
-.hero .textLink:hover { color: var(--ink); box-shadow: inset 0 -8px 0 var(--acid); }
-.offerText,
-.priceNote,
-.coachingNote { color: var(--ink) !important; }
-/* Fließtext auf Tiefblau immer in voller Schriftfarbe */
-.priceNote { border-top-color: var(--flash-line); }
-.price { color: var(--ink); }
-@media (max-width: 950px) {
-  .menuPanel { background: var(--flash); border-bottom-color: var(--flash-line); }
-  .menuIcon, .menuIcon::before, .menuIcon::after { background: var(--ink); }
-  .menu[open] .menuIcon { background: transparent; }
-}
-
-/* Versuch: Hero auf Papierweiß, mit einem großen Kreis in Himmelblau für die kreisenden Gedanken */
-.hero { background: var(--paper); }
-.sideNote {
-  top: clamp(10px, 3vh, 40px);
-  right: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: clamp(300px, 29vw, 450px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--flash);
-  color: var(--ink);
-  opacity: 1;
-  font-size: clamp(19px, 1.6vw, 25px);
-  line-height: 1.9;
-  text-align: center;
-  rotate: 0deg;
-  translate: none;
-}
-.sideNote span:nth-child(1) { rotate: -4deg; }
-.sideNote span:nth-child(2) { rotate: 2deg; }
-.sideNote span:nth-child(3) { rotate: -2deg; opacity: 0.65; }
-@media (min-width: 1700px) { .sideNote { top: clamp(10px, 3vh, 40px); right: 4%; } }
-@media (max-width: 950px) {
-  .sideNote {
-    position: static;
-    display: flex;
-    width: 250px;
-    margin: 0 0 40px auto;
-    font-size: 17px;
-    translate: none;
-  }
-  .menuPanel { background: var(--paper); }
-}
-
-/* Versuch: Preise als papierweiße Karten auf Himmelblau, Gelb über die Buttons */
-.offer .priceNote { margin-top: 26px !important; padding-top: 0; border-top: 0; }
-
-/* Feinschliff der hellen Fassung: frisches Hellblau, Akzentblau, Fuß und Buttons ohne Aubergine */
-.page { --lav: #F6EEE2; --lav-tief: #EFE3CF; --accent: #124B52; }
-.statement h2 em,
-.split h2 em,
-.faq h2 em,
-.hero h1 em { color: var(--accent); }
-.page .label { color: var(--accent); }
-.hero .label { color: var(--accent); opacity: 1; }
-.steps,
-.steps li { border-color: #DCCBB5; }
-.hero .brand > span:last-child { color: var(--accent); opacity: 1; }
-
-/* „kostet das?“ in Gelb: auf Himmelblau als Leuchtmarker hinter der Schrift, damit es lesbar bleibt */
-.offer .priceHeading em { padding: 0 0.12em; color: var(--ink); background: linear-gradient(transparent 55%, var(--acid) 55%); }
-
-/* Abschluss-Button und Nach-oben-Knopf in Himmelblau statt Aubergine */
-.btnDark { background: var(--flash); color: var(--ink) !important; }
-.btnDark:hover { background: var(--paper); color: var(--ink) !important; }
-/* Nach-oben-Knopf (kommt aus dem Layout, liegt außerhalb von .page, daher feste Farben statt Variablen).
-   Sand mit dunklem Petrol, beim Darüberfahren Petrol wie der Menüknopf (3.12.2026). */
-:global(body):has(.page) :global(button[aria-label="Nach oben"]) { border: 1.5px solid rgb(18 75 82 / 0.15); background: #EBD7AE; color: #124B52; box-shadow: 0 8px 24px rgb(14 90 99 / 0.18); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
-:global(body):has(.page) :global(button[aria-label="Nach oben"]:hover) { border-color: #0E5A63; background: #0E5A63; color: #FBF9F5; }
-:global(body):has(.page) :global(button[aria-label="Nach oben"]:focus-visible) { outline-color: #0E5A63; }
-
-/* Fuß in Himmelblau */
-.footer { background: var(--flash); color: var(--ink); }
-.footer p { color: var(--ink); opacity: 0.75; }
-.footer .brand > span:first-child { color: var(--ink); }
-.footer .brand > span:last-child { color: var(--ink); opacity: 0.75; }
-.nav .brand > span:first-child { color: var(--ink); }
-.nav .brand > span:last-child { color: var(--accent); opacity: 1; }
-.nav { border-bottom-color: rgb(42 31 39 / 0.22); }
-
-/* Abschluss: Papierweiß, Gelb als Leuchtmarker und Button */
-.end { background: var(--paper); border-top: 1px solid var(--line); }
-.end h2 em { padding: 0 0.06em; background: linear-gradient(transparent 60%, var(--acid) 60%); }
-.end .btnDark { background: var(--acid); }
-.end .btnDark:hover { background: var(--lav-tief); }
-.endContact { border-top-color: var(--line) !important; }
-
-/* Kursive Wörter und Mini-Überschriften wieder im ruhigen Blaugrau, wie in der edlen Fassung */
-.page { --accent: #4E7377; }
-
-/* Aufzählung beim Angebot: kleine gelbe Rauten statt Punkte */
-
-/* Ruhiger, dunkler Fuß als Abschluss */
-.footer { padding: 90px 0 50px; background: #0E5A63; color: var(--paper); }
-.footer .wrap { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 40px; }
-.footer .brand > span:first-child { color: var(--paper); }
-.footer .brand > span:last-child { color: var(--flash); opacity: 1; }
-.footerLinks { gap: 32px; }
-.footerLinks a { color: var(--paper); }
-.footer p { grid-column: 1 / -1; margin-top: 70px !important; padding-top: 24px; border-top: 1px solid rgb(243 240 233 / 0.2); color: rgb(251 249 245 / 0.82); opacity: 1; }
-.footer p a { color: inherit; }
-@media (max-width: 600px) {
-  .footer { padding: 70px 0 40px; }
-  .footer .wrap { grid-template-columns: 1fr; gap: 30px; }
-  .footer p { margin-top: 20px !important; }
-}
-
-/* Tiefblau für die kursiven Wörter; Simona direkt nach den Schritten auf demselben Hellblau */
-.page { --accent: #124B52; }
-.process { padding-bottom: 60px; }
-.story { padding: 60px 0 150px; }
-
-/* „In jeder Sitzung“ als ruhiges Raster statt Aufzählung */
-
-/* Logo: oben Tiefblau, im Fuß Papierweiß und Gelb */
-.nav .brand > span:first-child,
-.nav .brand > span:last-child { color: var(--accent); opacity: 1; }
-.footer .brand > span:first-child { color: var(--paper); }
-.footer .brand > span:last-child { color: var(--acid); }
-
-/* „In jeder Sitzung“ untereinander, als Gegenstück zu „Und was kostet das?“ */
-.offer .offerText { margin-bottom: 50px !important; }
-
-/* Preiskarten leichter: halb durchscheinend, ohne Schatten */
-
-/* Große Überschriften eine Spur weicher */
-.page h1,
-.page h2 { color: #3D3239; }
-.hero h1, .offer h2, .statement h2, .split h2, .story h2, .about h2, .faq h2, .end h2 { color: #3D3239; }
-.offer .offerText { max-width: 640px; margin: 0 0 70px !important; }
-
-/* Kopf: Logo Tiefblau und Gelb, Menüpunkte Tiefblau */
-.nav .brand > span:first-child { color: #3D3239; }
-.nav .brand > span:last-child { color: var(--accent); }
-.hero .navLinks a:not(.navCta),
-.menuPanel a { color: var(--accent); }
-
-/* Abschluss ruhiger: Überschrift so groß wie die anderen großen Überschriften */
-.end { padding: 190px 0 170px; border-top: 0; }
-.end h2 { margin-bottom: 50px; font-size: clamp(56px, 6.4vw, 104px); line-height: 1; }
-@media (max-width: 600px) { .end h2 { font-size: 56px; } }
-
-/* Fuß etwas schmaler */
-.footer { padding: 60px 0 34px; }
-.footer p { margin-top: 44px !important; }
-
-/* Schriftfarbe: tiefblau */
-.page { --ink: #263B3F; --muted: #4A5A5C; }
-.page h1, .page h2,
-.hero h1, .offer h2, .statement h2, .split h2, .story h2, .about h2, .faq h2, .end h2,
-.nav .brand > span:first-child { color: #124B52; }
-/* Logo oben zweifarbig: Name Tiefblau-Grau, Zeile darunter ein klareres Blau */
-.nav .brand > span:last-child { color: #124B52; }
-
-/* Kursives Wort: taubenblau */
-.statement h2 em, .split h2 em, .faq h2 em, .hero h1 em, .about h2 em { color: #4E7377; }
-
-/* Abschluss: etwas mehr Luft vor der Linie, Hover in Gelb */
-.endContact { margin-top: 90px !important; }
-.end .textLink:hover { box-shadow: inset 0 -8px 0 var(--acid); }
-.endContact a { transition: box-shadow 0.2s ease; }
-.endContact a:hover { box-shadow: inset 0 -8px 0 var(--acid); }
-
-/* „In jeder Sitzung“ als Karte, gleich hoch wie die Preisliste */
-
-/* Angebot neu: Eckdaten als Band über die ganze Breite, darunter drei Preiskarten nebeneinander */
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 110px; border-top: 1px solid rgb(38 59 63 / 0.25); border-bottom: 1px solid rgb(38 59 63 / 0.25); }
-.facts > div { padding: 30px 28px 34px; border-left: 1px solid rgb(38 59 63 / 0.25); }
-.facts > div:first-child { padding-left: 0; border-left: 0; }
-.facts dt { margin-bottom: 16px; color: var(--ink); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
-.facts dd { margin: 0; font-family: var(--serif); font-size: clamp(21px, 1.8vw, 27px); font-style: italic; line-height: 1.3; letter-spacing: -0.01em; }
-.offer .priceHeading { margin-bottom: 36px; }
-.priceCards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.priceCard { display: flex; flex-direction: column; padding: 34px 30px 30px; background: #FBF9F5; }
-.priceCard h3 { margin-bottom: 6px; font-size: 27px; line-height: 1.15; }
-.priceCard small { color: var(--muted); font-size: 15px; line-height: 1.5; }
-.priceCard .price { margin-top: auto; padding-top: 34px; color: var(--ink); font-size: 56px; line-height: 1; text-align: left; }
-.priceCard .rate { margin-top: 8px !important; color: var(--ink); font-size: 14px; opacity: 0.8; }
-.cardButton { align-self: flex-start; margin-top: 26px; padding: 14px 22px; background: var(--acid); color: var(--ink) !important; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: transform 0.2s ease, background-color 0.2s ease; }
-.cardButton:hover { background: var(--paper); transform: translateY(-2px); }
-.offer .priceNote { max-width: 760px; margin-top: 24px !important; padding-top: 0; border-top: 0; }
-@media (max-width: 950px) {
-  .facts { grid-template-columns: 1fr 1fr; margin-bottom: 70px; }
-  .facts > div { padding: 22px 18px 24px; }
-  .facts > div:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .facts > div:nth-child(n+3) { border-top: 1px solid rgb(38 59 63 / 0.25); }
-  .priceCards { grid-template-columns: 1fr; }
-  .priceCard .price { font-size: 46px; padding-top: 22px; }
-}
-
-/* Linien im Angebot im Hellblau der Preiskarten */
-.facts,
-.facts > div,
-.facts > div:nth-child(n+3) { border-color: #CDB68C !important; }
-
-/* Kontaktzeile im Abschluss: ohne Linie, in der Überschriftenschrift wie die anderen Einstiegssätze */
-.endContact {
-  margin-top: 70px !important;
-  padding-top: 0;
-  border-top: 0 !important;
-  color: var(--muted);
-  font-family: var(--serif);
-  font-size: clamp(20px, 1.6vw, 24px);
-  font-style: italic;
-  line-height: 1.45;
-}
-.endContact a { color: var(--ink); font-style: normal; font-weight: 400; text-decoration: none; box-shadow: inset 0 -2px 0 var(--acid); }
-.endContact a:hover { box-shadow: inset 0 -10px 0 var(--acid); }
-@media (max-width: 600px) { .endContact { font-size: 19px; } }
-.endContact a { box-shadow: none; }
-.endContact a:hover { box-shadow: inset 0 -10px 0 var(--acid); }
-
-/* Kreis im Hero ein Stück zur Mitte, löst sich vom rechten Rand */
-.sideNote { right: 9%; }
-@media (min-width: 1700px) { .sideNote { right: 12%; } }
-@media (max-width: 950px) { .sideNote { right: auto; } }
-.sideNote { top: clamp(40px, 6.5vh, 76px); }
-@media (min-width: 1700px) { .sideNote { top: clamp(40px, 6.5vh, 76px); } }
-@media (max-width: 950px) { .sideNote { top: auto; } }
-/* Kreis schräg nach rechts oben */
-.sideNote { top: clamp(-10px, -1vh, 0px); right: 5%; }
-@media (min-width: 1700px) { .sideNote { top: 0; right: 8%; } }
-@media (max-width: 950px) { .sideNote { top: auto; right: auto; } }
-.sideNote { top: 14px; }
-@media (min-width: 1700px) { .sideNote { top: 14px; } }
-@media (max-width: 950px) { .sideNote { top: auto; } }
-
-/* Danke-Seiten: schlanker Kopf mit „Zur Website“ */
-.thanksLink { color: var(--accent); }
-.thanksLink:hover { box-shadow: inset 0 -8px 0 var(--acid); }
-
-/* Persönlicher Gruß mit rundem Foto */
-.greeting { display: flex; align-items: center; gap: 28px; }
-.greeting img { flex: none; width: 112px; height: 112px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #FFFFFF, 6px 1px 0 2px #FFFFFF; }
-.page .greetingText { margin: 0 !important; color: var(--ink) !important; font-family: var(--serif); font-size: clamp(22px, 2vw, 28px); font-style: italic; line-height: 1.3; }
-.page .signature { margin: 6px 0 0 !important; color: var(--accent) !important; font-family: var(--serif); font-size: 20px; font-style: italic; }
-@media (max-width: 600px) { .greeting { gap: 18px; } .greeting img { width: 80px; height: 80px; } .page .greetingText { font-size: 20px; } .page .signature { font-size: 17px; } }
-.greetingLarge { gap: 34px; }
-.greetingLarge img { width: 170px; height: 170px; box-shadow: 0 0 0 3px #FFFFFF, 9px 2px 0 3px #FFFFFF; }
-@media (max-width: 600px) { .greetingLarge img { width: 120px; height: 120px; } }
-/* Rundes Grußfoto ohne Sichel, damit der Ausschnitt ruhig und vollständig wirkt */
-.greeting img,
-.greetingLarge img { box-shadow: none; }
-
-/* Grußfoto weiter gefasst (mehr Meer), dafür etwas größer */
-.greeting img { width: 150px; height: 150px; }
-.greetingLarge img { width: 220px; height: 220px; }
-@media (max-width: 600px) { .greeting img { width: 110px; height: 110px; } .greetingLarge img { width: 150px; height: 150px; } }
-
-/* Ein Hauch Pink wie das Hutband: kleiner Punkt im Gedankenkreis */
-.page { --pink: #C93B78; }
-.sideNote span:nth-child(3)::after {
-  content: "";
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-left: 8px;
-  border-radius: 50%;
-  background: var(--pink);
-  vertical-align: 0.1em;
-}
-.page .greeting img { flex: none; width: 150px; height: 150px; max-width: none; aspect-ratio: 1; }
-.page .greetingLarge img { width: 220px; height: 220px; }
-@media (max-width: 600px) { .page .greeting img { width: 110px; height: 110px; } .page .greetingLarge img { width: 150px; height: 150px; } }
-/* Punkt in voller Farbe: dritte Zeile über die Schriftfarbe abgeschwächt statt über Deckkraft */
-.sideNote span:nth-child(3) { opacity: 1 !important; color: rgb(38 59 63 / 0.6); }
-
-/* Unterschrift und Name unter dem Foto in Himbeerpink */
-.page .signature,
-.aboutPhoto figcaption { color: var(--pink) !important; }
-
-/* Keine Marker hinter „kostet das?“ und „gekreist?“ */
-.offer .priceHeading em,
-.end h2 em { padding: 0; background: none; }
-
-/* Infoband mit drei Punkten (die Nachricht nach 14 Tagen kommt als Überraschung, ohne Ankündigung) */
-.facts { grid-template-columns: repeat(3, 1fr); }
-@media (max-width: 950px) {
-  .facts { grid-template-columns: 1fr; }
-  .facts > div,
-  .facts > div:nth-child(odd) { padding: 22px 0 24px; border-left: 0; }
-  .facts > div + div { border-top: 1px solid #CDB68C; }
-}
-
-/* Farbrollen (Variante 3, von Petra am 23.10.2026 gewählt):
-   Gelb ist Licht und Fläche, Pink ist Petras Farbe und die Farbe zum Handeln, das Menü bleibt ruhig */
-.page { --pink-button: #BB3570; }
-.page .navCta { background: #0E5A63; color: #FBF9F5 !important; }
-.page .navCta:hover { background: var(--pink-button); }
-.page .btn,
-.page .cardButton { background: var(--pink-button); color: #FBF9F5 !important; }
-.page .btn:hover,
-.page .cardButton:hover { background: #0E5A63; color: #FBF9F5 !important; }
-.page .nav .brand > span:last-child { color: var(--pink); }
-/* Fuß ganz in Papierweiß */
-.page .footer .brand > span,
-.page .footer .footerLinks a,
-.page .footer p { color: var(--paper); }
-.page .sideNote span:nth-child(3)::after { display: none; }
-/* Fotorahmen: Linie im hellen Weiß der Sichel */
-.page .aboutPhoto::before { border: 2px solid #FBF9F5; }
-
-/* ==========================================================================
-   Gestaltungsregeln für alle Seiten (29.10.2026)
-   Drei Überschriftgrößen, eine Fließtextgröße, eine Textbreite,
-   zwei Rasterlinien (Drittel: .statementGrid, Hälfte: .split) und drei Abstände.
-   Seiten-CSS greift auf diese Werte zu, statt eigene Größen zu setzen.
-   ========================================================================== */
-.page {
-  /* Die Hero-Überschrift (.hero h1) ist die größte Schrift der Seite; jede Stufe darunter ist rund ein Sechstel kleiner. */
-  --h-xl: clamp(42px, 6.1vw, 88px);    /* Eröffnung eines Abschnitts, Ich bin Petra, Schluss */
-  --h-l: clamp(38px, 5.15vw, 74px);    /* Angebot, Leitsatz im gelben Band */
-  --h-m: clamp(34px, 4.3vw, 62px);     /* Überschrift mit Text daneben */
-  --h-s: clamp(26px, 2.36vw, 34px);    /* Zwischenüberschrift */
-  --text: 18px;
-  --text-lh: 1.7;
-  --measure: 600px;
-  --space: 140px;
-  --space-band: 100px;
-  --space-end: 180px;
-  --gap-heading: 70px;
-}
-@media (max-width: 950px) { .page { --space: 90px; --space-band: 75px; --space-end: 110px; --gap-heading: 40px; } }
-@media (max-width: 600px) { .page { --text: 17px; } .page .hero h1 { font-size: clamp(52px, 13.4vw, 76px); } }
-
-/* Überschriften */
-.page .statement h2,
-.page .about h2,
-.page .end h2 { font-size: var(--h-xl); line-height: 1.02; letter-spacing: -0.055em; }
-.page .offer h2,
-.page .interlude blockquote { font-size: var(--h-l); line-height: 1.04; letter-spacing: -0.05em; }
-.page .split h2,
-.page .process .split h2,
-.page .story h2,
-.page .faq h2 { font-size: var(--h-m); line-height: 1.06; letter-spacing: -0.05em; }
-.page .voices h3,
-.page .priceHeading { font-size: var(--h-s); line-height: 1.15; letter-spacing: -0.02em; }
-.page .statement h2,
-.page .offer h2,
-.page .faq h2 { margin-bottom: var(--gap-heading); }
-
-/* Fließtext: eine Größe, ein Zeilenabstand, eine Breite; Grau auf Papier und Hellblau */
-.page .statementText p:not(.lead),
-.page .split p:not(.lead),
-.page .aboutLayout p:not(.lead),
-.page .faq details p,
-.page .steps p,
-.page .offer .offerText,
-.page .coachingNote,
-.page .endBottom > p { font-size: var(--text); line-height: var(--text-lh); }
-.page .aboutLayout p:not(.lead),
-.page .endBottom > p { color: var(--muted); }
-.page .statementText,
-.page .split p,
-.page .aboutLayout p,
-.page .faq details p,
-.page .offer .offerText,
-.page .coachingNote,
-.page .endBottom > p { max-width: var(--measure); }
-.page .faq details p { margin-right: 0; }
-
-/* Raster: rechte Spalte immer auf der Drittel- oder der Hälftenlinie */
-.page .story .split { gap: 90px; }
-.page .faqGrid { grid-template-columns: 1fr 1fr; gap: 90px; }
-@media (max-width: 950px) { .page .story .split, .page .faqGrid { grid-template-columns: 1fr; gap: 30px; } }
-
-/* Abstände: normal, Band, Schluss. Zwei gleichfarbige Abschnitte teilen sich einen normalen Abstand. */
-.page .statement,
-.page .process,
-.page .offer,
-.page .about,
-.page .faq,
-.page .story { padding: var(--space) 0; }
-.page .interlude { padding: var(--space-band) 0; }
-.page .end { padding: var(--space-end) 0; }
-.page .process:has(+ .story) { padding-bottom: calc(var(--space) / 2); }
-.page .process + .story { padding-top: calc(var(--space) / 2); }
-
-/* Handy: Kreis oder Foto im Kopf steht links, auf derselben Kante wie der Text darunter */
-@media (max-width: 950px) { .page .sideNote { margin-left: 0; margin-right: auto; } }
-
-/* Zwölf-Spalten-Raster (ab 951 px): 12 Spalten im Rahmen (.wrap), Spaltenabstand --g (90 px auf großen Bildschirmen).
-   Jeder Block beginnt und endet auf einer Spaltenlinie. Eine Textspalte ist immer 6 Spalten breit.
-   Inhaltsabschnitte: Text in Spalte 7–12, endet am rechten Rand.
-   Eröffnung (zweiter Abschnitt, gelbes Band): ab Spalte 5, Text bis Spalte 10.
-   Linke Textspalten: Spalte 1–6. */
-.page { --g: clamp(40px, 6.25vw, 90px); }
-@media (min-width: 951px) {
-  .page .split,
-  .page .faqGrid,
-  .page .aboutLayout,
-  .page .story .split { grid-template-columns: 1fr 1fr; gap: var(--g); }
-  .page .statementGrid { grid-template-columns: calc((100% - 11 * var(--g)) / 12 * 4 + 3 * var(--g)) 1fr calc((100% - 11 * var(--g)) / 12 * 2 + var(--g)); gap: var(--g); }
-  .page .statementGrid > :nth-child(2) { grid-column: 2; }
-  .page .interlude blockquote { margin-left: calc((100% - 11 * var(--g)) / 12 * 4 + 4 * var(--g)); }
-  .page .statementText,
-  .page .split p,
-  .page .faq details p,
-  .page .aboutLayout p,
-  .page .standfirst { max-width: none; }
-  .page .offer .offerText,
-  .page .coachingNote,
-  .page .endBottom > p { max-width: calc(50% - var(--g) / 2); }
-  .page .voices ul { gap: var(--g); }
-  /* Vier Schritte: Nummer und Titel in der linken Hälfte, Text ab der Mittellinie */
-  .page .steps li { grid-template-columns: calc((100% - 11 * var(--g)) / 12 * 2 + var(--g)) 1fr calc(50% - var(--g) / 2); column-gap: var(--g); }
-  .page .steps p { max-width: none; }
-  /* Preiskarten je 4 Spalten, Hinweis darunter so breit wie eine Textspalte */
-  .page .priceCards { gap: var(--g); }
-  .page .offer .priceNote { max-width: calc(50% - var(--g) / 2); }
-}
-
-/* Hero im Zwölf-Spalten-Raster (ab 951 px).
-   Schriftgrößen richten sich nach der Breite; die Bildschirmhöhe bestimmt nur den Rahmen und die Luft dazwischen.
-   Kreis bzw. Foto: Spalte 9–12, bündig mit dem rechten Rand. Überschrift: Spalte 1–8. Satz darunter: Spalte 1–7. */
-@media (min-width: 951px) {
-  .page .hero h1 { max-width: calc((100% - 11 * var(--g)) / 12 * 8 + 7 * var(--g)); font-size: clamp(60px, 7.6vw, 112px); }
-  .page .heroQuestion { max-width: calc((100% - 11 * var(--g)) / 12 * 7 + 6 * var(--g)); font-size: clamp(24px, 2.75vw, 40px); }
-  .page .sideNote { right: 0; width: calc((100% - 11 * var(--g)) / 12 * 4 + 3 * var(--g)); }
-}
-
-/* Fuß (30.10.2026): oben das Menü wie im Kopf, unter der Linie Copyright und Rechtliches klein */
-.footerNav { display: flex; gap: 32px; font-size: 16px; font-weight: 400; }
-.page .footer .footerNav a { color: var(--paper); }
-.footerNav a:hover,
-.footerNav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
-.footerBottom {
-  display: flex;
-  flex-wrap: wrap;
-  grid-column: 1 / -1;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px 30px;
-  margin-top: 44px;
-  padding-top: 24px;
-  border-top: 1px solid rgb(243 240 233 / 0.2);
-}
-.page .footer .footerBottom p { margin-top: 0 !important; padding-top: 0; border-top: 0; }
-.footerBottom .footerLinks { gap: 25px; font-size: 14px; }
-.page .footer .footerBottom .footerLinks a { color: rgb(251 249 245 / 0.82); }
-.footerBottom .footerLinks a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 950px) {
-  .footerNav { flex-direction: column; gap: 12px; }
-  .footerBottom { flex-direction: column; margin-top: 20px; }
-}
-
-/* Sehr kleine Handys (unter 360 px): lange Buttons dürfen umbrechen, der Kopf rückt zusammen */
-@media (max-width: 359px) {
-  .page .btn { padding: 16px 18px; white-space: normal; }
-  .page .navLinks { gap: 10px; }
-  .page .navCta { padding: 12px; }
-}
-
-/* „Petra.“ in „Ich bin Petra.“ im helleren Petrol, wie die kursiven Wörter (25.11.2026) */
-.page .aboutName { color: #4E7377; }
-
-/* Ruhigerer Hero (25.11.2026): Pink ist die einzige Knopffläche, „Sitzung buchen“ im Menü nur mit Rahmen */
-.page .navCta { background: transparent; color: #124B52 !important; box-shadow: inset 0 0 0 1.5px #124B52; }
-.page .navCta:hover { background: #0E5A63; color: #FBF9F5 !important; box-shadow: inset 0 0 0 1.5px #0E5A63; }
-
-/* Kursive Wörter einheitlich im helleren Petrol, auf Sand im dunklen Petrol (25.11.2026) */
-.page .end h2 em { color: #4E7377; }
-.page .offer h2 em { color: #124B52; }

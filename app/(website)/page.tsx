@@ -31,10 +31,10 @@ export const metadata: Metadata = pageMetadata({
 
 // Szenen zum Wiedererkennen: in jeder ziehen zwei Kräfte, die zweite spricht als Stimme. Mit Petra am 29.10.2026 abgestimmt
 const KNOWN = [
-  "Seit Jahren träumst du von deinem eigenen Ding, und dein Notizbuch ist voll mit Ideen. Dann meldet sich eine Stimme: Und wovon willst du leben?",
-  "Du willst deinen Brotjob kündigen, die Kündigung liegt längst in deinen Entwürfen. Und jeden Monat kommt das Gehalt und sagt: Bleib doch noch ein bisschen.",
-  "Du willst woanders leben und hast in Gedanken schon in fünf Städten gewohnt. Dann stehst du in deiner Küche und denkst: Eigentlich ist es hier ja auch schön.",
-  "Du weißt, dass du etwas ändern willst, und hast im Kopf schon zehnmal angefangen. Und zehnmal kam der Gedanke: Jetzt ist gerade nicht der richtige Moment.",
+  ["Seit Jahren träumst du von deinem eigenen Ding, und dein Notizbuch ist voll mit Ideen.", "Dann meldet sich eine Stimme: Und wovon willst du leben?"],
+  ["Du willst deinen Brotjob kündigen, die Kündigung liegt längst in deinen Entwürfen.", "Und jeden Monat kommt das Gehalt und sagt: Bleib doch noch ein bisschen."],
+  ["Du willst woanders leben und hast in Gedanken schon in fünf Städten gewohnt.", "Dann stehst du in deiner Küche und denkst: Eigentlich ist es hier ja auch schön."],
+  ["Du weißt, dass du etwas ändern willst, und hast im Kopf schon zehnmal angefangen.", "Und zehnmal kam der Gedanke: Jetzt ist gerade nicht der richtige Moment."],
 ] as const;
 
 const INCLUDED = [
@@ -67,8 +67,12 @@ export default function HomePage() {
           <div className={k.heroContent}>
             <figure className={`${k.sideNote} ${styles.heroPhoto}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/petra-sailer-balkon.jpg" alt="Petra Sailer lacht vor einer sonnigen Steinmauer" width="1024" height="1024" fetchPriority="high" />
+              <img src="/petra-sailer-sofa.jpg" alt="Petra Sailer sitzt lächelnd auf einem Sofa, hinter ihr ein Bild in Petrol" width="1100" height="1334" fetchPriority="high" />
             </figure>
+            <div className={styles.heroVoice}>
+              <blockquote>„Die Arbeit mit Petra ist tief, klar und macht Freude.“</blockquote>
+              <p>Antje H., führende Angestellte</p>
+            </div>
             <h1>Du hast es<br /> <em>in der Hand.</em></h1>
             <div className={k.heroBottom}>
               <p className={k.heroQuestion}>Wenn du dich bei einem Punkt gerade im Kreis drehst, holst du dir in der Klarheitssitzung deine eigene Antwort. Und mit ihr gehst du&nbsp;los.</p>
@@ -88,25 +92,35 @@ export default function HomePage() {
         <section className={k.statement}>
           <div className={k.wrap}>
             <h2>Kommt dir das <em>bekannt vor?</em></h2>
-            <div className={k.statementGrid}>
-              <p className={k.standfirst}>Zwei Kräfte ziehen an dir. Die eine will los, die andere hält dich fest.</p>
-              <div className={k.statementText}>
-                {KNOWN.map((line) => <p key={line}>{line}</p>)}
-                <p>Oder was auch immer es bei dir gerade ist.</p>
-                <p className={k.lead}>In der Klarheitssitzung hörst du beiden zu. Und dann entscheidest du, welcher du folgst.</p>
-              </div>
+            <p className={k.standfirst}>Zwei Kräfte ziehen an dir. Die eine will los, die andere hält dich fest.</p>
+            <ul className={styles.forces}>
+              {KNOWN.map(([wish, voice]) => (
+                <li key={wish}>
+                  <p>{wish}</p>
+                  <p className={styles.voice}>{voice}</p>
+                </li>
+              ))}
+            </ul>
+            <div className={styles.forcesEnd}>
+              <p>Oder was auch immer es bei dir gerade ist.</p>
+              <p className={k.lead}>In der Klarheitssitzung hörst du beiden zu. Und dann entscheidest du, welcher du folgst.</p>
             </div>
           </div>
         </section>
 
-        {/* 3 Gelbe Leitzeile */}
-        <section className={k.interlude} aria-label="Leitgedanke">
-          <div className={k.wrap}>
-            <blockquote>Dem Eigenen <span className={k.nowrap}>Folgen.</span></blockquote>
+        {/* 3 Leitsatz neben Petras eigenem Bild */}
+        <section className={styles.painting} aria-label="Leitgedanke">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/petra-bild-auge.jpg" alt="Abstraktes Bild von Petra Sailer: ein tiefblauer Kern mit orangem Rand auf hellem Grund" width="1400" height="991" loading="lazy" />
+          </figure>
+          <div className={styles.glass}>
+            <blockquote>Dem Eigenen <em>Folgen.</em></blockquote>
+            <p className={styles.caption}>Eines meiner Bilder</p>
           </div>
         </section>
 
-        {/* 4 Was bei mir anders ist (hellblau = so arbeite ich) */}
+        {/* 4 Was bei mir anders ist */}
         <section className={k.process}>
           <div className={k.wrap}>
             <div className={k.split}>
@@ -137,7 +151,7 @@ export default function HomePage() {
               ))}
             </dl>
             <div className={styles.offerActions}>
-              <a className={`${k.btn} ${k.btnDark}`} href="/klarheitssitzung/">Mehr zur Klarheitssitzung</a>
+              <a className={k.btn} href="/klarheitssitzung/">Mehr zur Klarheitssitzung</a>
             </div>
 
             <div className={styles.longTerm}>
@@ -185,7 +199,7 @@ export default function HomePage() {
             <div className={k.endBottom}>
               <p>Wenn dich ein Punkt gerade nicht loslässt, komm in die Klarheitssitzung. Und wenn du erst wissen willst, ob es passt, lass uns 15 Minuten kostenfrei sprechen.</p>
               <div className={k.heroActions}>
-                <a className={`${k.btn} ${k.btnDark}`} href="/klarheitssitzung/">Zur Klarheitssitzung</a>
+                <a className={k.btn} href="/klarheitssitzung/">Zur Klarheitssitzung</a>
                 <a className={k.textLink} href={CONSULTATION_URL}>15 Minuten kennenlernen</a>
               </div>
             </div>
